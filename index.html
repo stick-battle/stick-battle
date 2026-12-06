@@ -196,6 +196,7 @@ body.is-touch .stage{touch-action:none}
 <div class="online" id="onlineBox" hidden>
 <div class="btns" id="nameRow"><span style="align-self:center">Your name:</span><input id="myName" maxlength="10" autocomplete="off" spellcheck="false" style="width:210px"></div>
 <p id="onMsg" style="margin:0">Play against a friend on another phone</p>
+<p id="onDiag" style="margin:0;font-size:12px;opacity:.55"></p>
 <div class="lrow ask" id="askRow" hidden><span><b id="askName"></b><small id="askSub">wants to fight you!</small></span><span><button id="bAskYes">Accept</button> <button id="bAskNo" style="background:#fff">No</button></span></div>
 <div class="lobby" id="lobby"></div>
 <div class="btns" id="onStart"><span style="align-self:center">Friend only:</span><button id="bHost">Create room</button><input id="joinCode" maxlength="4" placeholder="CODE" autocomplete="off"><button id="bJoin">Join</button></div>
@@ -695,7 +696,7 @@ function goHome(){mode=null;phase='menu';document.body.classList.remove('playing
 function refreshHome(){for(const b of $('diffSeg').children)b.setAttribute('aria-pressed',b.dataset.d===diff);$('bMute').textContent=muted?'Sound: off':'Sound: on';
  const ids=Object.keys(NAMES);$('unl').textContent='Fighters: '+ids.filter(isOpen).length+' of '+ids.length+' · Stars: '+totalStars()+' of '+ids.length*3+' · v'+VERSION}
 function menuEnd(){screen('msg');tourBtns.hidden=true;endBtns.hidden=false;bAgain.hidden=false}
-const VERSION=23;
+const VERSION=26;
 const SPNAME={rookie:'Rookie Rush',jo:'Jab Storm',kos:'Big Slash',cards:'Card Toss',fire:'Fireball',glacier:'Ice Shard',yee:'Flying Kick',burrito:'Burrito Bonk',skip:'Skip Card',keys:'Key Spin',army:'Swarm',surprise:'Sneak Slash',blank:'Page Rip'};
 const SPN={jo:12,burrito:4,kos:4},C3={rookie:'tour',jo:'perfect',fire:'boss',kos:'hard',cards:'perfect',glacier:'boss',yee:'hard',burrito:'fast',skip:'perfect',keys:'hard',army:'tour',surprise:'boss',blank:'hard'};
 const C3T={tour:['Champion','Win the Tournament with '],perfect:['Untouchable','Win a round without losing any health with '],boss:['Boss beater','Beat the Blank King with '],hard:['Hard hitter','Beat the computer on Hard with '],fast:['Speed run','Win a whole fight in under 45 seconds with ']};
@@ -863,16 +864,16 @@ const onlineBox=document.getElementById('onlineBox'),onMsg=document.getElementBy
 const onGit=location.hostname.endsWith('github.io')||location.protocol==='file:';let pendingJoin=null,roomCode='';
 function onlineUI(st,msg){$('bShare').hidden=true;$('onLink').hidden=true;screen('msg');endBtns.hidden=true;tourBtns.hidden=true;
  if(st==='start'||st==='code'||st==='waiting'){mTitle.textContent='Online battle';mText.textContent=''}onlineBox.hidden=false;
- const lobbyOn=st==='start';$('nameRow').hidden=!lobbyOn;$('lobby').hidden=!lobbyOn;$('bQuick').hidden=$('bCode').hidden=!lobbyOn;onStart.hidden=st!=='code';bOnAgain.hidden=st!=='again';if(st!=='again'&&st!=='wait')onCode.textContent='';
+ const lobbyOn=st==='start';$('onDiag').hidden=!lobbyOn;$('nameRow').hidden=!lobbyOn;$('lobby').hidden=!lobbyOn;$('bQuick').hidden=$('bCode').hidden=!lobbyOn;onStart.hidden=st!=='code';bOnAgain.hidden=st!=='again';if(st!=='again'&&st!=='wait')onCode.textContent='';
  if(msg)onMsg.textContent=msg;else if(st==='start')onMsg.textContent=onGit?'Finding players...':'Online play only works from your game link (stick-battle.github.io/stick-battle), not inside Claude.';else if(st==='code')onMsg.textContent='One of you taps Create room. The other types the code and taps Join.';else if(st==='wait')onMsg.textContent='Waiting for your friend to start the next battle...';
  if(lobbyOn)startLobby();else stopLobby()}
 // player name + lobby of waiting players
 const cleanName=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
 let myName='';try{myName=cleanName(localStorage.getItem('sb_name'))}catch(e){}if(!myName)myName='PLAYER'+Math.floor(10+Math.random()*90);
 $('myName').value=myName;$('myName').addEventListener('input',e=>{const v=cleanName(e.target.value);if(e.target.value!==v)e.target.value=v;myName=v||'PLAYER';try{localStorage.setItem('sb_name',myName)}catch(_){}renderLobby();});
-const lob={peer:null,conns:{},info:{},seen:{},timer:null,run:0},SEATS=6;
+const lob={peer:null,conns:{},info:{},seen:{},tries:{},timer:null,run:0},SEATS=6;
 function askStop(){const q=lob.asking;if(!q)return;lob.asking=null;lob.out=0;clearTimeout(q.timer)}
-function stopLobby(){askEnd();askStop();lob.run++;clearInterval(lob.timer);lob.timer=null;for(const k in lob.conns){if(lob.conns[k]!==net.conn)try{lob.conns[k].close()}catch(e){}}lob.conns={};lob.info={};lob.seen={};if(lob.peer&&lob.peer!==net.peer){try{lob.peer.destroy()}catch(e){}}lob.peer=null}
+function stopLobby(){askEnd();askStop();lob.run++;clearInterval(lob.timer);lob.timer=null;for(const k in lob.conns){if(lob.conns[k]!==net.conn)try{lob.conns[k].close()}catch(e){}}lob.conns={};lob.info={};lob.seen={};lob.tries={};if(lob.peer&&lob.peer!==net.peer){try{lob.peer.destroy()}catch(e){}}lob.peer=null}
 function renderLobby(){const el=$('lobby');el.textContent='';const all=Object.keys(lob.info),q=lob.asking;
  const mk=(name,sub,cls)=>{const r=document.createElement('div');r.className='lrow'+(cls?' '+cls:'');const l=document.createElement('span');l.innerHTML='<i></i>';const b=document.createElement('b');b.textContent=name;const sm=document.createElement('small');sm.textContent=sub;l.appendChild(b);l.appendChild(sm);r.appendChild(l);el.appendChild(r);return r};
  const tag=(r,t)=>{const s=document.createElement('small');s.className='ltag';s.textContent=t;r.appendChild(s)};
@@ -882,14 +883,17 @@ function renderLobby(){const el=$('lobby');el.textContent='';const all=Object.ke
   if(mine){const bt=document.createElement('button');bt.textContent='Cancel';bt.dataset.cancel=1;bt.style.background='#fff';r.appendChild(bt)}
   else if(asks)tag(r,'asking you');else if(x.busy)tag(r,'busy');
   else{const bt=document.createElement('button');bt.textContent='Fight!';bt.dataset.seat=i;if(q||lob.ask)bt.disabled=true;r.appendChild(bt)}}
- if(!$('lobby').hidden&&onGit){const n=1+all.length;onMsg.textContent=!lob.peer?'Joining the lobby...':lob.ask?'A player wants to fight you. Tap Accept or No.':q?'You asked '+q.name+'. Waiting for them to tap Accept...':n>1?'Players online: '+n+'. Tap Fight! next to the player you want.':'Players online: 1 (only you). When another player opens Online on their phone, you will see each other here.'}}
+ if(!$('lobby').hidden&&onGit){const n=1+all.length;onMsg.textContent=!lob.peer?'Joining the lobby...':lob.ask?'A player wants to fight you. Tap Accept or No.':q?'You asked '+q.name+'. Waiting for them to tap Accept...':n>1?'Players online: '+n+'. Tap Fight! next to the player you want.':'Players online: 1 (only you). When another player opens Online on their phone, you will see each other here.';
+  const now=Date.now();let tr=0,bl=0;for(const k in lob.conns){const c=lob.conns[k];if(c&&!c.open&&!lob.info[k]){const a=now-(lob.tries[k]||now);if(a>9000&&!lob.noId)bl++;else tr++}}
+  const d=$('onDiag');if(d){d.textContent=lob.peer?(lob.seat?'Room seat '+lob.seat:'Room is full, you are hidden')+' · v'+VERSION+(lob.peer.disconnected?' · reconnecting to the room...':bl?' · found '+bl+' player'+(bl>1?'s':'')+' but cannot connect yet':tr?' · searching...':''):'';if(bl&&n<2&&!lob.ask&&!q)onMsg.textContent='Found a player, still trying to connect... If this stays for long, put both phones on the same Wi-Fi (or both on mobile data) and tap Refresh list.'}}}
 function askEnd(yes){const a=lob.ask;if(!a)return;lob.ask=null;clearTimeout(a.timer);$('askRow').hidden=true;if(yes===true)a.go();else{if(yes===false)try{a.conn.send({t:'no'})}catch(e){}renderLobby()}}
 $('bAskYes').addEventListener('click',()=>askEnd(true));$('bAskNo').addEventListener('click',()=>askEnd(false));
 async function startLobby(){stopLobby();const run=lob.run;lob.seat=0;lob.out=0;renderLobby();if(!onGit)return;try{await loadPeer()}catch(e){onMsg.textContent=offlineMsg;return}if(run!==lob.run)return;
  const ready=pr=>{lob.peer=pr;renderLobby();
-  const scan=()=>{if(run!==lob.run)return;const now=Date.now();for(let i=1;i<=SEATS;i++){if(i===lob.seat)continue;const c0=lob.conns[i];
-    if(c0){if(c0.open){if(lob.seen[i]&&now-lob.seen[i]>10000&&!(lob.asking&&lob.asking.seat===i)){delete lob.conns[i];delete lob.info[i];delete lob.seen[i];try{c0.close()}catch(e){}renderLobby()}else try{c0.send({t:'who'})}catch(e){}}continue}
-    const conn=pr.connect('stickbattle-q'+i,{reliable:false,serialization:'json'});lob.conns[i]=conn;
+  const scan=()=>{if(run!==lob.run)return;const now=Date.now();
+   if(!lob.ask&&!lob.asking){if(pr.destroyed){startLobby();return}if(pr.disconnected){lob.down=(lob.down||0)+1;if(lob.down>3){startLobby();return}try{pr.reconnect()}catch(e){}renderLobby();return}}lob.down=0;for(let i=1;i<=SEATS;i++){if(i===lob.seat)continue;const c0=lob.conns[i];
+    if(c0){if(!c0.open){if(now-(lob.tries[i]||0)>14000){delete lob.conns[i];try{c0.close()}catch(e){}}}else if(c0.open){if(lob.seen[i]&&now-lob.seen[i]>10000&&!(lob.asking&&lob.asking.seat===i)){delete lob.conns[i];delete lob.info[i];delete lob.seen[i];try{c0.close()}catch(e){}renderLobby()}else try{c0.send({t:'who'})}catch(e){}}continue}
+    const conn=pr.connect('stickbattle-q'+i,{reliable:false,serialization:'json'});lob.conns[i]=conn;lob.tries[i]=now;
     conn.on('open',()=>{lob.seen[i]=Date.now();try{conn.send({t:'who'})}catch(e){}});
     conn.on('data',m=>{if(lob.conns[i]!==conn||net.conn===conn||!m)return;lob.seen[i]=Date.now();const q=lob.asking,mine=q&&q.conn===conn;
      if(m.t==='info'){lob.info[i]={name:cleanName(m.name)||'PLAYER',pick:ROSTER[m.pick]?m.pick:'rookie',wins:Math.max(0,Math.floor(+m.wins||0)),busy:!!m.busy};renderLobby()}
@@ -897,7 +901,7 @@ async function startLobby(){stopLobby();const run=lob.run;lob.seat=0;lob.out=0;r
      else if(m.t==='ver'&&mine){askStop();verMsg(m.v)}
      else if(m.t==='start'&&mine){askStop();net.oppName=q.name;net.peer=pr;wire(conn,false);stopLobby();conn._rx(m)}});
     conn.on('close',()=>{if(lob.conns[i]===conn){delete lob.conns[i];delete lob.info[i];delete lob.seen[i];if(lob.asking&&lob.asking.conn===conn){const q=lob.asking;askStop();toast(q.name,'left the room')}if(run===lob.run)renderLobby()}})}
-   setTimeout(()=>{if(run!==lob.run)return;for(let i=1;i<=SEATS;i++){const c=lob.conns[i];if(c&&!c.open){delete lob.conns[i];try{c.close()}catch(e){}}}},2500)};
+   renderLobby()};
   lob.scan=scan;scan();lob.timer=setInterval(scan,3000)};
  const claim=i=>{if(run!==lob.run)return;let pr;try{pr=i>SEATS?new Peer():new Peer('stickbattle-q'+i)}catch(e){onMsg.textContent=offlineMsg;return}let opened=false;
   pr.on('open',()=>{if(run!==lob.run){try{pr.destroy()}catch(e){}return}opened=true;lob.seat=i>SEATS?0:i;ready(pr)});
@@ -911,8 +915,9 @@ async function startLobby(){stopLobby();const run=lob.run;lob.seat=0;lob.out=0;r
      if(net.conn||lob.ask||q){try{conn.send({t:'no',busy:1})}catch(e){}return}
      $('askName').textContent=cleanName(m.name)||'PLAYER';$('askSub').textContent=(ROSTER[m.pick]?NAMES[m.pick]+' · ':'')+'wants to fight you!';$('askRow').hidden=false;beep(660,.12,'triangle',.07);setTimeout(()=>beep(880,.16,'triangle',.07),130);try{navigator.vibrate&&navigator.vibrate([60,60,60])}catch(e){}
      lob.ask={conn,go,seat:+m.seat||0,timer:setTimeout(()=>askEnd(false),15000)};renderLobby()}});conn.on('close',()=>{if(lob.ask&&lob.ask.conn===conn)askEnd()})});
-  pr.on('error',e=>{if(e&&e.type==='peer-unavailable')return;if(run!==lob.run)return;if(!opened&&e&&e.type==='unavailable-id'){try{pr.destroy()}catch(_){}claim(i+1)}else if(!opened)onMsg.textContent=offlineMsg})};
+  pr.on('error',e=>{if(e&&e.type==='peer-unavailable'){const mm=/stickbattle-q(\d+)/.exec(String(e.message||''));if(mm&&run===lob.run){const k=+mm[1],c=lob.conns[k];if(c&&!c.open){delete lob.conns[k];delete lob.tries[k];try{c.close()}catch(_){}}}else if(!mm)lob.noId=1;return}if(run!==lob.run)return;if(!opened&&e&&e.type==='unavailable-id'){try{pr.destroy()}catch(_){}claim(i+1)}else if(!opened){onMsg.textContent=offlineMsg;setTimeout(()=>{if(run===lob.run&&!lob.peer)startLobby()},6000)}})};
  claim(1)}
+let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}const away=hidAt?Date.now()-hidAt:0;if(lob.peer&&!net.conn&&!lob.ask&&!lob.asking&&(lob.peer.destroyed||lob.peer.disconnected||away>5000))startLobby()});
 function challenge(i){const conn=lob.conns[i],x=lob.info[i];if(!conn||!conn.open||!x||x.busy||lob.asking||lob.ask)return;
  const q={seat:+i,conn,name:x.name};q.timer=setTimeout(()=>{if(lob.asking!==q)return;try{conn.send({t:'cancel'})}catch(e){}askStop();toast(x.name,'did not answer');renderLobby()},18000);
  lob.asking=q;lob.out=+i;try{conn.send({t:'hello',pick:pick[0],name:myName,seat:lob.seat,v:VERSION})}catch(e){}renderLobby()}
@@ -970,6 +975,8 @@ $('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('bJoin').click
 {const m=/^#join-([A-Za-z]{4})$/.exec(location.hash);if(m){pendingJoin=m[1].toUpperCase();openSel('online');$('selTitle').textContent='Joining room '+pendingJoin+': pick your fighter';$('bGo').textContent='Join!'}}
 checkUnlocks(true);refreshHome();
 if(location.hostname.endsWith('github.io')){fetch('index.html?cb='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/const VERSION=(\d+);/.exec(t);if(m&&+m[1]>VERSION){const b=$('bUpd');b.hidden=false;b.textContent='Update game (v'+m[1]+')';b.addEventListener('click',()=>location.replace(location.pathname+'?v='+m[1]))}}).catch(()=>{})}
+// Private play counter (only the game's owner looks at it; nothing shows in the game). Runs only on the github.io site, never blocks the game, and quietly does nothing when offline.
+if(location.hostname.endsWith('github.io')){const CNT='https://abacus.jasoncameron.dev/hit/stick-battle.github.io/',hit=k=>fetch(CNT+k,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0});setTimeout(()=>{try{if(!sessionStorage.getItem('sb_play')){hit('plays').then(()=>{try{sessionStorage.setItem('sb_play','1')}catch(_){}}).catch(()=>{})}if(localStorage.getItem('sb_counted')!=='1'){hit('players').then(()=>{try{localStorage.setItem('sb_counted','1')}catch(_){}}).catch(()=>{})}}catch(_){}},1500)}
 // controller in menus
 let padPrev={};
 function padMenu(){const pad=pads()[0];if(!pad)return;const inKeys=!keysEl.hidden;if(menu.hidden&&!inKeys)return;

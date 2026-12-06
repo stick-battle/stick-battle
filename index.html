@@ -174,7 +174,7 @@ body.is-touch .stage{touch-action:none}
 <div class="btns" id="onStart"><span style="align-self:center">Friend only:</span><button id="bHost">Create room</button><input id="joinCode" maxlength="4" placeholder="CODE" autocomplete="off"><button id="bJoin">Join</button></div>
 <div class="code" id="onCode"></div>
 <button id="bShare" class="big" hidden>Send invite link</button><p id="onLink" style="margin:0;font-size:14px;user-select:all;overflow-wrap:anywhere" hidden></p>
-<div class="btns"><button id="bQuick" class="big">Fight anyone</button><button id="bWait">Wait for a challenger</button><button id="bCode">Room code</button><button id="bOnAgain" class="big" hidden>Play again</button><button id="bOnBack">Back</button></div>
+<div class="btns"><button id="bQuick" class="big">Fight anyone</button><button id="bCode">Room code</button><button id="bOnAgain" class="big" hidden>Play again</button><button id="bOnBack">Back</button></div>
 </div>
 <div class="btns" id="tourBtns" hidden><button id="bNext" class="big">Next fight</button><button id="bQuit">Quit to menu</button></div>
 <div class="btns" id="endBtns"><button id="bAgain" class="big">Play again</button><button id="bMenu">Main menu</button></div>
@@ -777,7 +777,7 @@ const onlineBox=document.getElementById('onlineBox'),onMsg=document.getElementBy
 const onGit=location.hostname.endsWith('github.io')||location.protocol==='file:';let pendingJoin=null,roomCode='';
 function onlineUI(st,msg){$('bShare').hidden=true;$('onLink').hidden=true;screen('msg');endBtns.hidden=true;tourBtns.hidden=true;
  if(st==='start'||st==='code'||st==='waiting'){mTitle.textContent='Online battle';mText.textContent=''}onlineBox.hidden=false;
- const lobbyOn=st==='start';$('nameRow').hidden=!lobbyOn;$('lobby').hidden=!lobbyOn;$('bQuick').hidden=$('bWait').hidden=$('bCode').hidden=!lobbyOn;onStart.hidden=st!=='code';bOnAgain.hidden=st!=='again';if(st!=='again'&&st!=='wait')onCode.textContent='';
+ const lobbyOn=st==='start';$('nameRow').hidden=!lobbyOn;$('lobby').hidden=!lobbyOn;$('bQuick').hidden=$('bCode').hidden=!lobbyOn;onStart.hidden=st!=='code';bOnAgain.hidden=st!=='again';if(st!=='again'&&st!=='wait')onCode.textContent='';
  if(msg)onMsg.textContent=msg;else if(st==='start')onMsg.textContent=onGit?'Finding players...':'Online play only works from your game link (stick-battle.github.io/stick-battle), not inside Claude.';else if(st==='code')onMsg.textContent='One of you taps Create room. The other types the code and taps Join.';else if(st==='wait')onMsg.textContent='Waiting for your friend to start the next battle...';
  if(lobbyOn)startLobby();else stopLobby()}
 // player name + lobby of waiting players
@@ -789,30 +789,31 @@ function stopLobby(){lob.run++;clearInterval(lob.timer);lob.timer=null;for(const
 function renderLobby(){const el=$('lobby');el.textContent='';const ids=Object.keys(lob.info).filter(i=>!lob.info[i].busy);
  for(const i of ids){const x=lob.info[i],r=document.createElement('div');r.className='lrow';const l=document.createElement('span');l.innerHTML='<i></i>';const b=document.createElement('b');b.textContent=x.name;const sm=document.createElement('small');sm.textContent=NAMES[x.pick]+' · '+x.wins+(x.wins===1?' win':' wins');l.appendChild(b);l.appendChild(sm);
   const bt=document.createElement('button');bt.textContent='Fight!';bt.dataset.seat=i;r.appendChild(l);r.appendChild(bt);el.appendChild(r)}
- if(!$('lobby').hidden&&onGit)onMsg.textContent=ids.length?'Players waiting now. Tap Fight! next to a name.':'Nobody is waiting yet. Tap Wait for a challenger, then your friend will see your name here.'}
-async function startLobby(){stopLobby();const run=lob.run;renderLobby();if(!onGit)return;try{await loadPeer()}catch(e){onMsg.textContent=offlineMsg;return}if(run!==lob.run)return;
- let pr;try{pr=new Peer()}catch(e){onMsg.textContent=offlineMsg;return}lob.peer=pr;
- const scan=()=>{if(run!==lob.run)return;for(let i=1;i<=SEATS;i++){const c0=lob.conns[i];if(c0){if(c0.open)try{c0.send({t:'who'})}catch(e){}continue}
-   const conn=pr.connect('stickbattle-q'+i,{reliable:false,serialization:'json'});lob.conns[i]=conn;
-   conn.on('open',()=>{try{conn.send({t:'who'})}catch(e){}});
-   conn.on('data',m=>{if(lob.conns[i]!==conn||net.conn===conn||!m)return;if(m.t==='info'){lob.info[i]={name:cleanName(m.name)||'PLAYER',pick:ROSTER[m.pick]?m.pick:'rookie',wins:Math.max(0,Math.floor(+m.wins||0)),busy:!!m.busy};renderLobby()}});
-   conn.on('close',()=>{if(lob.conns[i]===conn){delete lob.conns[i];delete lob.info[i];if(run===lob.run)renderLobby()}})}
-  setTimeout(()=>{if(run!==lob.run)return;for(let i=1;i<=SEATS;i++){const c=lob.conns[i];if(c&&!c.open){delete lob.conns[i];try{c.close()}catch(e){}}}},3000)};
- pr.on('open',()=>{if(run!==lob.run)return;scan();lob.timer=setInterval(scan,4000)});pr.on('error',()=>{})}
-function challenge(i){const conn=lob.conns[i],x=lob.info[i];if(!conn||!conn.open||!x)return;net.oppName=x.name;wire(conn,false);net.peer=lob.peer;stopLobby();
- const back=()=>{net.probe=null;try{conn.close()}catch(e){}try{net.peer&&net.peer.destroy()}catch(e){}net.conn=null;net.peer=null;onlineUI('start');onMsg.textContent=x.name+' just started another fight. Pick someone else.'};
- net.probe=back;try{conn.send({t:'hello',pick:pick[0],name:myName})}catch(e){}onlineUI('waiting','Asking '+x.name+' to fight...');setTimeout(()=>{if(net.probe===back)back()},6000)}
-function waitSeat(){stopLobby();onlineUI('waiting','Finding a free spot...');const run=net.qrun=(net.qrun||0)+1,live=()=>net.qrun===run;
- loadPeer().then(()=>{const seat=i=>{if(!live())return;if(i>SEATS){onMsg.textContent='Lots of battles right now. Press Back and try again in a moment.';return}
-   let pr;try{pr=new Peer('stickbattle-q'+i)}catch(e){onMsg.textContent=offlineMsg;return}net.peer=pr;
-   pr.on('open',()=>{if(!live()){pr.destroy();return}onMsg.textContent='Waiting for a challenger. Other players see you as '+myName+'.'});
-   pr.on('connection',conn=>{conn.on('data',m=>{if(net.conn===conn||!m)return;
-     if(m.t==='who'){try{conn.send({t:'info',name:myName,pick:pick[0],wins:rec.w,busy:!!net.conn})}catch(e){}}
-     else if(m.t==='hello'){if(net.conn){try{conn.close()}catch(e){}return}net.oppName=cleanName(m.name)||'PLAYER';if(ROSTER[m.pick])pick[1]=m.pick;wire(conn,true);onMsg.textContent=net.oppName+' wants to fight! Starting...';startOnlineMatch()}})});
-   pr.on('error',e=>{if(!live())return;if(e&&e.type==='unavailable-id'){try{pr.destroy()}catch(_){}seat(i+1)}else onMsg.textContent=offlineMsg})};seat(1)}).catch(()=>{onMsg.textContent=offlineMsg})}
+ if(!$('lobby').hidden&&onGit)onMsg.textContent=!lob.peer?'Joining the lobby...':ids.length?'Players in the lobby now. Tap Fight! next to a name.':'You are in the lobby. When another player opens Online on their phone, you will see each other here.'}
+async function startLobby(){stopLobby();const run=lob.run;lob.seat=0;lob.out=0;renderLobby();if(!onGit)return;try{await loadPeer()}catch(e){onMsg.textContent=offlineMsg;return}if(run!==lob.run)return;
+ const ready=pr=>{lob.peer=pr;renderLobby();
+  const scan=()=>{if(run!==lob.run)return;for(let i=1;i<=SEATS;i++){if(i===lob.seat)continue;const c0=lob.conns[i];if(c0){if(c0.open)try{c0.send({t:'who'})}catch(e){}continue}
+    const conn=pr.connect('stickbattle-q'+i,{reliable:false,serialization:'json'});lob.conns[i]=conn;
+    conn.on('open',()=>{try{conn.send({t:'who'})}catch(e){}});
+    conn.on('data',m=>{if(lob.conns[i]!==conn||net.conn===conn||!m)return;if(m.t==='info'){lob.info[i]={name:cleanName(m.name)||'PLAYER',pick:ROSTER[m.pick]?m.pick:'rookie',wins:Math.max(0,Math.floor(+m.wins||0)),busy:!!m.busy};renderLobby()}});
+    conn.on('close',()=>{if(lob.conns[i]===conn){delete lob.conns[i];delete lob.info[i];if(run===lob.run)renderLobby()}})}
+   setTimeout(()=>{if(run!==lob.run)return;for(let i=1;i<=SEATS;i++){const c=lob.conns[i];if(c&&!c.open){delete lob.conns[i];try{c.close()}catch(e){}}}},2500)};
+  scan();lob.timer=setInterval(scan,3000)};
+ const claim=i=>{if(run!==lob.run)return;let pr;try{pr=i>SEATS?new Peer():new Peer('stickbattle-q'+i)}catch(e){onMsg.textContent=offlineMsg;return}let opened=false;
+  pr.on('open',()=>{if(run!==lob.run){try{pr.destroy()}catch(e){}return}opened=true;lob.seat=i>SEATS?0:i;ready(pr)});
+  pr.on('connection',conn=>{conn.on('data',m=>{if(net.conn===conn||!m)return;
+    if(m.t==='who'){try{conn.send({t:'info',name:myName,pick:pick[0],wins:rec.w,busy:!!net.conn})}catch(e){}}
+    else if(m.t==='hello'){
+     if(net.conn){if(lob.out&&+m.seat===lob.out&&lob.seat&&lob.seat<lob.out){const old=net.conn;net.probe=null;net.conn=null;try{old.close()}catch(e){}}else{try{conn.close()}catch(e){}return}}
+     net.oppName=cleanName(m.name)||'PLAYER';if(ROSTER[m.pick])pick[1]=m.pick;net.peer=pr;wire(conn,true);stopLobby();startOnlineMatch()}})});
+  pr.on('error',e=>{if(e&&e.type==='peer-unavailable')return;if(run!==lob.run)return;if(!opened&&e&&e.type==='unavailable-id'){try{pr.destroy()}catch(_){}claim(i+1)}else if(!opened)onMsg.textContent=offlineMsg})};
+ claim(1)}
+function challenge(i){const conn=lob.conns[i],x=lob.info[i];if(!conn||!conn.open||!x)return;const seat=lob.seat;net.oppName=x.name;wire(conn,false);net.peer=lob.peer;stopLobby();lob.out=+i;lob.seat=seat;
+ const back=()=>{net.probe=null;lob.out=0;if(net.conn===conn)net.conn=null;try{conn.close()}catch(e){}if(!net.conn){try{net.peer&&net.peer.destroy()}catch(e){}net.peer=null;onlineUI('start');onMsg.textContent=x.name+' just started another fight. Pick someone else.'}};
+ net.probe=back;try{conn.send({t:'hello',pick:pick[0],name:myName,seat})}catch(e){}onlineUI('waiting','Asking '+x.name+' to fight...');setTimeout(()=>{if(net.probe===back)back()},6000)}
 $('lobby').addEventListener('click',e=>{const b=e.target.closest('button[data-seat]');if(b)challenge(b.dataset.seat)});
-$('bQuick').addEventListener('click',()=>{const i=Object.keys(lob.info).find(k=>!lob.info[k].busy&&lob.conns[k]&&lob.conns[k].open);if(i)challenge(i);else waitSeat()});
-$('bWait').addEventListener('click',waitSeat);$('bCode').addEventListener('click',()=>onlineUI('code'));
+$('bQuick').addEventListener('click',()=>{const i=Object.keys(lob.info).find(k=>!lob.info[k].busy&&lob.conns[k]&&lob.conns[k].open);if(i)challenge(i);else onMsg.textContent='Nobody else is here yet. Stay on this screen and the next player will see '+myName+'.'});
+$('bCode').addEventListener('click',()=>onlineUI('code'));
 function closeOnline(){stopLobby();net.probe=null;net.qrun=(net.qrun||0)+1;try{net.conn&&net.conn.close()}catch(e){}try{net.peer&&net.peer.destroy()}catch(e){}net.conn=null;net.peer=null;onlineBox.hidden=true;if(mode===4||mode===5){mode=null;phase='menu'}}
 function loadPeer(){return new Promise((ok,no)=>{if(window.Peer)return ok();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('load'));document.head.appendChild(sc)})}
 const offlineMsg='Online play needs an internet connection, and works from your GitHub link (not inside Claude).';
@@ -832,7 +833,7 @@ function wire(conn,host){net.conn=conn;
  conn.on('data',m=>{if(!m||typeof m!=='object')return;
   if(host){if(m.t==='hello'){if(mode===4&&phase!=='over')return;net.oppName=cleanName(m.name)||'FRIEND';if(ROSTER[m.pick])pick[1]=m.pick;startOnlineMatch()}else if(m.t==='in'){const o=m.o||{};for(const n of['l','r','u','d','p','k','s','x'])net.gin[n]=o[n]?1:0;for(const n of['u','p','k','s','x'])if(o[n+'P'])net.gtap[n]=1}}
   else{if(m.t==='start'){net.probe=null;pick[0]=m.p0;pick[1]=m.p1;arena=m.arena;menu.hidden=true;onlineBox.hidden=true;document.body.classList.add('playing');document.body.classList.remove('two-p');mode=5;round=1;matchStart=Date.now();build();P[0].name=cleanName(m.n0)||P[0].name;P[1].name=cleanName(m.n1)||P[1].name;resetRound();lastHpMe=null;if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}}else if(m.t==='s')applySnap(m)}});
- conn.on('close',()=>{if(net.probe){const f=net.probe;net.probe=null;net.conn=null;f();return}const wasPlaying=phase!=='menu'&&phase!=='over';closeOnline();showMenuBasic('Connection lost',wasPlaying?'Your friend left the battle.':'The online room closed.')});
+ conn.on('close',()=>{if(net.conn!==conn)return;if(net.probe){const f=net.probe;net.probe=null;net.conn=null;f();return}const wasPlaying=phase!=='menu'&&phase!=='over';closeOnline();showMenuBasic('Connection lost',wasPlaying?'Your friend left the battle.':'The online room closed.')});
  conn.on('open',()=>{if(!host)conn.send({t:'hello',pick:pick[0],name:myName})})}
 function showMenuBasic(t,x){screen('msg');tourBtns.hidden=true;endBtns.hidden=false;bAgain.hidden=true;mTitle.textContent=t;mText.textContent=x;document.body.classList.remove('playing')}
 function startOnlineMatch(){arena='lined';tour=null;try{net.conn.send({t:'start',p0:pick[0],p1:pick[1],arena,n0:myName,n1:net.oppName||'FRIEND'})}catch(e){}onlineBox.hidden=true;net.gin={};net.gtap={};newMatch(4);P[0].name=myName;P[1].name=net.oppName||'FRIEND'}

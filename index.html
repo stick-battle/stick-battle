@@ -568,7 +568,7 @@ function bars(){
   for(let i=0;i<2;i++){const cx=dir>0?x+300+i*30:x+140-i*30;c.lineWidth=3;circ(cx,130,10,i<f.wins?'#222':'#fff')}};
  hpbar(120,1,P[0]);hpbar(720,-1,P[1]);
  c.lineWidth=5;circ(640,72,44,'#fff');c.fillStyle='#222';c.textAlign='center';c.font='42px '+MARK;c.fillText(Math.ceil(timer),640,88);
- c.font='22px '+FONT;c.fillText('ROUND '+round,640,146);c.textAlign='left'}
+ c.font='22px '+FONT;c.fillText('ROUND '+round,640,146);if((mode===4||mode===5)&&net.ping){const pg=Math.round(net.ping);c.font='17px '+FONT;c.fillStyle=pg<100?'#2e9e4f':pg<200?'#c98a00':'#d33';c.fillText((pg<100?'Connection good':pg<200?'Connection OK':'Connection slow')+' · '+pg+' ms',640,172);c.fillStyle='#222'}c.textAlign='left'}
 
 function bigText(t,y,size,rot){c.save();c.translate(W/2,y);c.rotate(rot||-.04);c.font=size+'px '+MARK;c.textAlign='center';c.lineWidth=10;c.strokeStyle='#fbf8ee';c.strokeText(t,0,0);c.fillStyle='#222';c.fillText(t,0,0);c.restore()}
 
@@ -587,7 +587,7 @@ function drawEraser(){if(!eraser)return;const e=eraser;c.save();c.translate(e.x,
 // ---- main loop ----
 function step(){
  padMenu();
- if(mode===5){frame++;for(const f of P){if(f.tx!=null){f.x+=(f.tx-f.x)*.5;f.y+=(f.ty-f.y)*.5}}if(phase!=='menu'&&net.conn&&net.conn.open){const o=readInput(0);taps.clear();T.taps.clear();try{net.conn.send({t:'in',o})}catch(e){}}draw();requestAnimationFrame(step);return}
+ if(mode===5){frame++;for(const f of P){if(f.tx!=null){f.x+=(f.tx-f.x)*.5;f.y+=(f.ty-f.y)*.5}}if(!net.fresh)for(const q of projs)q.x+=q.vx||0;net.fresh=0;if(phase!=='menu'&&net.conn&&net.conn.open){const o=readInput(0);taps.clear();T.taps.clear();for(const n of TAPK)if(o[n+'P'])net.tc[n]=(net.tc[n]||0)+1;fsend({t:'in',o:{l:o.l,r:o.r,u:o.u,d:o.d,p:o.p,k:o.k,s:o.s,x:o.x},c:TAPK.map(n=>net.tc[n]||0),ts:performance.now(),pg:net.ping||0})}draw();requestAnimationFrame(step);return}
  frame++;if(frame%7===0)seed=(seed+frame*31)%2147483647||1;
  if(anyPadStart()&&phase==='fight')showKeys(keysEl.hidden);
  const n=pads().length;padInfo.textContent=n?(n+' controller'+(n>1?'s':'')+' connected'):'';if(frame%30===0)document.body.dataset.s=phase+'|r'+round+'|'+P.map(p=>Math.round(p.hp)+'/'+p.wins+'/'+Math.round(p.pow)).join('|');
@@ -684,7 +684,7 @@ function goHome(){mode=null;phase='menu';document.body.classList.remove('playing
 function refreshHome(){for(const b of $('diffSeg').children)b.setAttribute('aria-pressed',b.dataset.d===diff);$('bMute').textContent=muted?'Sound: off':'Sound: on';
  const ids=Object.keys(NAMES);$('unl').textContent='Fighters: '+ids.filter(isOpen).length+' of '+ids.length+' · Stars: '+totalStars()+' of '+ids.length*3+' · v'+VERSION}
 function menuEnd(){screen('msg');tourBtns.hidden=true;endBtns.hidden=false;bAgain.hidden=false}
-const VERSION=16;
+const VERSION=17;
 const SPNAME={rookie:'Rookie Rush',jo:'Jab Storm',kos:'Big Slash',cards:'Card Toss',fire:'Fireball',glacier:'Ice Shard',yee:'Flying Kick',burrito:'Burrito Bonk',skip:'Skip Card',keys:'Key Spin',army:'Swarm',surprise:'Sneak Slash',blank:'Page Rip'};
 const SPN={jo:12,burrito:4,kos:4},C3={rookie:'tour',jo:'perfect',fire:'boss',kos:'hard',cards:'perfect',glacier:'boss',yee:'hard',burrito:'fast',skip:'perfect',keys:'hard',army:'tour',surprise:'boss',blank:'hard'};
 const C3T={tour:['Champion','Win the Tournament with '],perfect:['Untouchable','Win a round without losing any health with '],boss:['Boss beater','Beat the Blank King with '],hard:['Hard hitter','Beat the computer on Hard with '],fast:['Speed run','Win a whole fight in under 45 seconds with ']};
@@ -849,13 +849,14 @@ async function startLobby(){stopLobby();const run=lob.run;lob.seat=0;lob.out=0;r
   pr.on('connection',conn=>{conn.on('data',m=>{if(net.conn===conn||!m)return;
     if(m.t==='who'){try{conn.send({t:'info',name:myName,pick:pick[0],wins:rec.w,busy:!!net.conn})}catch(e){}}
     else if(m.t==='hello'){
+     if(m.v!==VERSION){try{conn.send({t:'ver',v:VERSION})}catch(e){}return}
      if(net.conn){if(lob.out&&+m.seat===lob.out&&lob.seat&&lob.seat<lob.out){const old=net.conn;net.probe=null;net.conn=null;try{old.close()}catch(e){}}else{try{conn.close()}catch(e){}return}}
      net.oppName=cleanName(m.name)||'PLAYER';if(ROSTER[m.pick])pick[1]=m.pick;net.peer=pr;wire(conn,true);stopLobby();startOnlineMatch()}})});
   pr.on('error',e=>{if(e&&e.type==='peer-unavailable')return;if(run!==lob.run)return;if(!opened&&e&&e.type==='unavailable-id'){try{pr.destroy()}catch(_){}claim(i+1)}else if(!opened)onMsg.textContent=offlineMsg})};
  claim(1)}
 function challenge(i){const conn=lob.conns[i],x=lob.info[i];if(!conn||!conn.open||!x)return;const seat=lob.seat;net.oppName=x.name;wire(conn,false);net.peer=lob.peer;stopLobby();lob.out=+i;lob.seat=seat;
  const back=()=>{net.probe=null;lob.out=0;if(net.conn===conn)net.conn=null;try{conn.close()}catch(e){}if(!net.conn){try{net.peer&&net.peer.destroy()}catch(e){}net.peer=null;onlineUI('start');onMsg.textContent=x.name+' just started another fight. Pick someone else.'}};
- net.probe=back;try{conn.send({t:'hello',pick:pick[0],name:myName,seat})}catch(e){}onlineUI('waiting','Asking '+x.name+' to fight...');setTimeout(()=>{if(net.probe===back)back()},6000)}
+ net.probe=back;try{conn.send({t:'hello',pick:pick[0],name:myName,seat,v:VERSION})}catch(e){}onlineUI('waiting','Asking '+x.name+' to fight...');setTimeout(()=>{if(net.probe===back)back()},6000)}
 $('lobby').addEventListener('click',e=>{const b=e.target.closest('button[data-seat]');if(b)challenge(b.dataset.seat)});
 $('bQuick').addEventListener('click',()=>{const i=Object.keys(lob.info).find(k=>!lob.info[k].busy&&lob.conns[k]&&lob.conns[k].open);if(i)challenge(i);else onMsg.textContent='Nobody else is here yet. Stay on this screen and the next player will see '+myName+'.'});
 $('bCode').addEventListener('click',()=>onlineUI('code'));
@@ -864,24 +865,32 @@ function loadPeer(){return new Promise((ok,no)=>{if(window.Peer)return ok();cons
 const offlineMsg='Online play needs an internet connection, and works from your GitHub link (not inside Claude).';
 function takeGuest(){const o={...net.gin};for(const n of['u','p','k','s','x']){o[n+'P']=net.gtap[n]?1:0;net.gtap[n]=0}return o}
 function snapF(f){return{x:f.x,y:f.y,vx:f.vx,face:f.face,hp:f.hp,maxHp:f.maxHp,pow:f.pow,st:f.st,t:f.t,mvName:f.mv?f.mvName:null,wins:f.wins,alpha:f.alpha,walk:f.walk,buff:f.buff||0,victory:f.victory}}
+const TAPK=['u','p','k','s','x'];let snapQ=0,sndId=0,sndLog=[];
+const rnd2=(k,v)=>typeof v==='number'?Math.round(v*10)/10:v;
+// fast lane: a second data channel that never re-sends old packets, so a slow moment cannot pile up into a growing delay
+function setupFast(conn){const mk=()=>{try{const pc=conn.peerConnection;if(!pc||conn._fast)return;const ch=pc.createDataChannel('sbfast',{negotiated:true,id:99,ordered:false,maxRetransmits:0});conn._fast=ch;ch.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(conn._rx)conn._rx(m)}}catch(e){}};if(conn.open)mk();else conn.on('open',mk)}
+function fsend(m){const cn=net.conn;if(!cn||!cn.open)return;try{const ch=cn._fast;if(ch&&ch.readyState==='open'){if(ch.bufferedAmount>12000){net.skip=(net.skip||0)+1;return}ch.send(JSON.stringify(m,rnd2))}else{const dc=cn.dataChannel;if(dc&&dc.bufferedAmount>12000){net.skip=(net.skip||0)+1;return}cn.send(JSON.parse(JSON.stringify(m,rnd2)))}}catch(e){}}
 function sendSnap(){const ix=o=>o===P[0]?0:o===P[1]?1:-1;
- try{net.conn.send({t:'s',P:P.map(snapF),phase,round,timer,msgT,freeze,shake,arena,domainT,domainKind,dby:ix(domainBy),win:ix(winner),
-  blades,projs:projs.map(q=>({x:q.x,y:q.y,vx:q.vx,kind:q.kind,t:q.t})),sparks,crumbs,eraser,banner:banner?{text:banner.text,who:ix(banner.who)}:null,bannerT,snd:sndQ});}catch(e){}sndQ=[]}
+ for(const b of sndQ)sndLog.push([++sndId,frame,b]);sndQ=[];sndLog=sndLog.filter(x=>frame-x[1]<10);
+ fsend({t:'s',q:++snapQ,mi:net.mi,e:net.ets||0,P:P.map(snapF),phase,round,timer,msgT,freeze,shake,arena,domainT,domainKind,dby:ix(domainBy),win:ix(winner),
+  blades:blades.slice(-30),projs:projs.map(q=>({x:q.x,y:q.y,vx:q.vx,kind:q.kind,t:q.t})),sparks:sparks.slice(-16),crumbs:crumbs.slice(-24),eraser,banner:banner?{text:banner.text,who:ix(banner.who)}:null,bannerT,snd:JSON.stringify(sndLog.map(x=>[x[0],x[2]]))})}
 let lastHpMe=null;
-function applySnap(m){if(!P.length)return;const jump=m.phase!==phase||m.round!==round;m.P.forEach((d,i)=>{const f=P[i],ox=f.x,oy=f.y;Object.assign(f,d);f.mv=d.mvName?MOVES[d.mvName]:null;f.tx=d.x;f.ty=d.y;if(!jump&&Math.abs(d.x-ox)<160&&Math.abs(d.y-oy)<160){f.x=ox;f.y=oy}});
+function applySnap(m){if(!P.length||m.mi!==net.mi||!(m.q>net.lastQ))return;net.lastQ=m.q;net.fresh=1;if(m.e){const rt=performance.now()-m.e;if(rt>=0&&rt<5000)net.ping=net.ping?net.ping*.9+rt*.1:rt}const jump=m.phase!==phase||m.round!==round;m.P.forEach((d,i)=>{const f=P[i],ox=f.x,oy=f.y;Object.assign(f,d);f.mv=d.mvName?MOVES[d.mvName]:null;f.tx=d.x;f.ty=d.y;if(!jump&&Math.abs(d.x-ox)<160&&Math.abs(d.y-oy)<160){f.x=ox;f.y=oy}});
  const prevPhase=phase;phase=m.phase;round=m.round;timer=m.timer;msgT=m.msgT;freeze=m.freeze;shake=m.shake;arena=m.arena;domainT=m.domainT;domainKind=m.domainKind;domainBy=m.dby>=0?P[m.dby]:null;winner=m.win>=0?P[m.win]:null;
  blades=m.blades;projs=m.projs;sparks=m.sparks;crumbs=m.crumbs;eraser=m.eraser;banner=m.banner?{text:m.banner.text,who:P[m.banner.who]||P[0]}:null;bannerT=m.bannerT;
- for(const b of m.snd||[]){if(b[0]==='s')playSfx(b[1],b[2]);else beep(...b)}
+ let sl=[];try{sl=JSON.parse(m.snd||'[]')}catch(e){}for(const x of sl){if(x[0]<=net.lastSnd)continue;net.lastSnd=x[0];const b=x[1];if(b[0]==='s')playSfx(b[1],b[2]);else beep(...b)}
  const me=P[1];if(lastHpMe!==null&&me.hp<lastHpMe&&navigator.vibrate)try{navigator.vibrate(30)}catch(e){}lastHpMe=me.hp;
  if(phase==='over'&&prevPhase!=='over')showMenu(true)}
-function wire(conn,host){net.conn=conn;
- conn.on('data',m=>{if(!m||typeof m!=='object')return;
-  if(host){if(m.t==='hello'){if(mode===4&&phase!=='over')return;net.oppName=cleanName(m.name)||'FRIEND';if(ROSTER[m.pick])pick[1]=m.pick;startOnlineMatch()}else if(m.t==='in'){const o=m.o||{};for(const n of['l','r','u','d','p','k','s','x'])net.gin[n]=o[n]?1:0;for(const n of['u','p','k','s','x'])if(o[n+'P'])net.gtap[n]=1}}
-  else{if(m.t==='start'){net.probe=null;pick[0]=m.p0;pick[1]=m.p1;arena=m.arena;menu.hidden=true;onlineBox.hidden=true;document.body.classList.add('playing');document.body.classList.remove('two-p');mode=5;round=1;matchStart=Date.now();build();P[0].name=cleanName(m.n0)||P[0].name;P[1].name=cleanName(m.n1)||P[1].name;resetRound();lastHpMe=null;if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}}else if(m.t==='s')applySnap(m)}});
+function wire(conn,host){net.conn=conn;net.seen=null;net.its=0;net.ping=0;net.tc=net.tc||{};setupFast(conn);
+ const rx=m=>{if(!m||typeof m!=='object'||net.conn!==conn)return;
+  if(m.t==='ver'){verMsg(m.v);return}
+  if(host){if(m.t==='hello'){if(mode===4&&phase!=='over')return;if(m.v!==VERSION){try{conn.send({t:'ver',v:VERSION})}catch(e){}verMsg(m.v);return}net.oppName=cleanName(m.name)||'FRIEND';if(ROSTER[m.pick])pick[1]=m.pick;startOnlineMatch()}else if(m.t==='in'){const c=m.c||[];if(!net.seen)net.seen={};TAPK.forEach((n,i)=>{const v=+c[i]||0,z=net.seen[n];if(z!=null&&v>z)net.gtap[n]=1;if(z==null||v>z)net.seen[n]=v});if(!(m.ts>=net.its))return;net.its=m.ts;net.ets=m.ts;net.ping=+m.pg||0;const o=m.o||{};for(const n of['l','r','u','d','p','k','s','x'])net.gin[n]=o[n]?1:0}}
+  else{if(m.t==='start'){if(m.v!==VERSION){verMsg(m.v);return}net.probe=null;net.mi=m.mi;net.lastQ=0;net.lastSnd=0;pick[0]=m.p0;pick[1]=m.p1;arena=m.arena;menu.hidden=true;onlineBox.hidden=true;document.body.classList.add('playing');document.body.classList.remove('two-p');mode=5;round=1;matchStart=Date.now();build();P[0].name=cleanName(m.n0)||P[0].name;P[1].name=cleanName(m.n1)||P[1].name;resetRound();lastHpMe=null;if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}}else if(m.t==='s')applySnap(m)}};conn._rx=rx;conn.on('data',rx);
  conn.on('close',()=>{if(net.conn!==conn)return;if(net.probe){const f=net.probe;net.probe=null;net.conn=null;f();return}const wasPlaying=phase!=='menu'&&phase!=='over';closeOnline();showMenuBasic('Connection lost',wasPlaying?'Your friend left the battle.':'The online room closed.')});
- conn.on('open',()=>{if(!host)conn.send({t:'hello',pick:pick[0],name:myName})})}
+ conn.on('open',()=>{if(!host)conn.send({t:'hello',pick:pick[0],name:myName,v:VERSION})})}
+function verMsg(v){const old=!(v>=VERSION);closeOnline();showMenuBasic('Update needed',old?'Your friend has an older version of the game. Ask them to close the game, open it again and tap Update game. You have v'+VERSION+'.':'Your friend has a newer version (v'+v+'). Close the game, open it again and tap Update game.')}
 function showMenuBasic(t,x){screen('msg');tourBtns.hidden=true;endBtns.hidden=false;bAgain.hidden=true;mTitle.textContent=t;mText.textContent=x;document.body.classList.remove('playing')}
-function startOnlineMatch(){arena='lined';tour=null;try{net.conn.send({t:'start',p0:pick[0],p1:pick[1],arena,n0:myName,n1:net.oppName||'FRIEND'})}catch(e){}onlineBox.hidden=true;net.gin={};net.gtap={};newMatch(4);P[0].name=myName;P[1].name=net.oppName||'FRIEND'}
+function startOnlineMatch(){arena='lined';tour=null;net.mi=1+Math.floor(Math.random()*1e6);net.seen=null;net.its=0;try{net.conn.send({t:'start',v:VERSION,mi:net.mi,p0:pick[0],p1:pick[1],arena,n0:myName,n1:net.oppName||'FRIEND'})}catch(e){}onlineBox.hidden=true;net.gin={};net.gtap={};newMatch(4);P[0].name=myName;P[1].name=net.oppName||'FRIEND'}
 document.getElementById('bOnBack').addEventListener('click',()=>{closeOnline();goHome()});
 bOnAgain.addEventListener('click',()=>{if(net.conn&&net.conn.open)startOnlineMatch()});
 document.getElementById('bHost').addEventListener('click',async()=>{stopLobby();onMsg.textContent='Making a room...';try{await loadPeer()}catch(e){onMsg.textContent=offlineMsg;return}

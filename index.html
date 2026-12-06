@@ -587,7 +587,7 @@ function drawEraser(){if(!eraser)return;const e=eraser;c.save();c.translate(e.x,
 // ---- main loop ----
 function step(){
  padMenu();
- if(mode===5){frame++;for(const f of P){if(f.tx!=null){f.x+=(f.tx-f.x)*.5;f.y+=(f.ty-f.y)*.5}}if(!net.fresh)for(const q of projs)q.x+=q.vx||0;net.fresh=0;if(phase!=='menu'&&net.conn&&net.conn.open){const o=readInput(0);taps.clear();T.taps.clear();for(const n of TAPK)if(o[n+'P'])net.tc[n]=(net.tc[n]||0)+1;fsend({t:'in',o:{l:o.l,r:o.r,u:o.u,d:o.d,p:o.p,k:o.k,s:o.s,x:o.x},c:TAPK.map(n=>net.tc[n]||0),ts:performance.now(),pg:net.ping||0})}draw();requestAnimationFrame(step);return}
+ if(mode===5){frame++;for(const f of P){if(f.tx!=null){f.x+=(f.tx-f.x)*.5;f.y+=(f.ty-f.y)*.5}}if(!net.fresh)for(const q of projs)q.x+=q.vx||0;net.fresh=0;if(phase!=='menu'&&net.conn&&net.conn.open){const o=readInput(0);taps.clear();T.taps.clear();for(const n of TAPK)if(o[n+'P'])net.tc[n]=(net.tc[n]||0)+1;(net.dq=net.dq||[]).push((o.r?1:0)-(o.l?1:0));if(net.dq.length>24)net.dq.shift();fsend({t:'in',o:{l:o.l,r:o.r,u:o.u,d:o.d,p:o.p,k:o.k,s:o.s,x:o.x},c:TAPK.map(n=>net.tc[n]||0),ts:performance.now(),pg:net.ping||0})}draw();requestAnimationFrame(step);return}
  frame++;if(frame%7===0)seed=(seed+frame*31)%2147483647||1;
  if(anyPadStart()&&phase==='fight')showKeys(keysEl.hidden);
  const n=pads().length;padInfo.textContent=n?(n+' controller'+(n>1?'s':'')+' connected'):'';if(frame%30===0)document.body.dataset.s=phase+'|r'+round+'|'+P.map(p=>Math.round(p.hp)+'/'+p.wins+'/'+Math.round(p.pow)).join('|');
@@ -684,7 +684,7 @@ function goHome(){mode=null;phase='menu';document.body.classList.remove('playing
 function refreshHome(){for(const b of $('diffSeg').children)b.setAttribute('aria-pressed',b.dataset.d===diff);$('bMute').textContent=muted?'Sound: off':'Sound: on';
  const ids=Object.keys(NAMES);$('unl').textContent='Fighters: '+ids.filter(isOpen).length+' of '+ids.length+' · Stars: '+totalStars()+' of '+ids.length*3+' · v'+VERSION}
 function menuEnd(){screen('msg');tourBtns.hidden=true;endBtns.hidden=false;bAgain.hidden=false}
-const VERSION=17;
+const VERSION=18;
 const SPNAME={rookie:'Rookie Rush',jo:'Jab Storm',kos:'Big Slash',cards:'Card Toss',fire:'Fireball',glacier:'Ice Shard',yee:'Flying Kick',burrito:'Burrito Bonk',skip:'Skip Card',keys:'Key Spin',army:'Swarm',surprise:'Sneak Slash',blank:'Page Rip'};
 const SPN={jo:12,burrito:4,kos:4},C3={rookie:'tour',jo:'perfect',fire:'boss',kos:'hard',cards:'perfect',glacier:'boss',yee:'hard',burrito:'fast',skip:'perfect',keys:'hard',army:'tour',surprise:'boss',blank:'hard'};
 const C3T={tour:['Champion','Win the Tournament with '],perfect:['Untouchable','Win a round without losing any health with '],boss:['Boss beater','Beat the Blank King with '],hard:['Hard hitter','Beat the computer on Hard with '],fast:['Speed run','Win a whole fight in under 45 seconds with ']};
@@ -875,7 +875,7 @@ function sendSnap(){const ix=o=>o===P[0]?0:o===P[1]?1:-1;
  fsend({t:'s',q:++snapQ,mi:net.mi,e:net.ets||0,P:P.map(snapF),phase,round,timer,msgT,freeze,shake,arena,domainT,domainKind,dby:ix(domainBy),win:ix(winner),
   blades:blades.slice(-30),projs:projs.map(q=>({x:q.x,y:q.y,vx:q.vx,kind:q.kind,t:q.t})),sparks:sparks.slice(-16),crumbs:crumbs.slice(-24),eraser,banner:banner?{text:banner.text,who:ix(banner.who)}:null,bannerT,snd:JSON.stringify(sndLog.map(x=>[x[0],x[2]]))})}
 let lastHpMe=null;
-function applySnap(m){if(!P.length||m.mi!==net.mi||!(m.q>net.lastQ))return;net.lastQ=m.q;net.fresh=1;if(m.e){const rt=performance.now()-m.e;if(rt>=0&&rt<5000)net.ping=net.ping?net.ping*.9+rt*.1:rt}const jump=m.phase!==phase||m.round!==round;m.P.forEach((d,i)=>{const f=P[i],ox=f.x,oy=f.y;Object.assign(f,d);f.mv=d.mvName?MOVES[d.mvName]:null;f.tx=d.x;f.ty=d.y;if(!jump&&Math.abs(d.x-ox)<160&&Math.abs(d.y-oy)<160){f.x=ox;f.y=oy}});
+function applySnap(m){if(!P.length||m.mi!==net.mi||!(m.q>net.lastQ))return;net.lastQ=m.q;net.fresh=1;if(m.e){const rt=performance.now()-m.e;if(rt>=0&&rt<5000)net.ping=net.ping?net.ping*.9+rt*.1:rt}const jump=m.phase!==phase||m.round!==round;m.P.forEach((d,i)=>{const f=P[i],ox=f.x,oy=f.y;Object.assign(f,d);f.mv=d.mvName?MOVES[d.mvName]:null;f.tx=d.x;f.ty=d.y;if(i===1&&!jump&&(d.st==='idle'||d.st==='walk')&&d.y>=GROUND&&m.phase==='fight'&&!m.freeze){const n=Math.min(18,Math.round((net.ping||0)/16.7)),dq=net.dq||[];let sm=0;for(let k=Math.max(0,dq.length-n);k<dq.length;k++)sm+=dq[k];let px=Math.max(170,Math.min(W-110,d.x+sm*(d.buff>0?8:6)));const o=m.P[0];if(Math.abs(o.y-d.y)<100){if(d.x<=o.x)px=Math.min(px,Math.max(d.x,o.x-130));else px=Math.max(px,Math.min(d.x,o.x+130))}f.tx=px;if(sm&&f.st==='idle')f.st='walk'}if(!jump&&Math.abs(d.x-ox)<160&&Math.abs(d.y-oy)<160){f.x=ox;f.y=oy}});
  const prevPhase=phase;phase=m.phase;round=m.round;timer=m.timer;msgT=m.msgT;freeze=m.freeze;shake=m.shake;arena=m.arena;domainT=m.domainT;domainKind=m.domainKind;domainBy=m.dby>=0?P[m.dby]:null;winner=m.win>=0?P[m.win]:null;
  blades=m.blades;projs=m.projs;sparks=m.sparks;crumbs=m.crumbs;eraser=m.eraser;banner=m.banner?{text:m.banner.text,who:P[m.banner.who]||P[0]}:null;bannerT=m.bannerT;
  let sl=[];try{sl=JSON.parse(m.snd||'[]')}catch(e){}for(const x of sl){if(x[0]<=net.lastSnd)continue;net.lastSnd=x[0];const b=x[1];if(b[0]==='s')playSfx(b[1],b[2]);else beep(...b)}

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Stick Battle"><meta name="theme-color" content="#1d1d1d">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Stick Battle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -11,7 +13,10 @@
    LAYOUT: title, game, controls card below; stacks on phones */
 :root{color-scheme:light dark;--bg:light-dark(#efe9da,#1b1a17);--ink:light-dark(#1d1d1d,#efe9da);--card:light-dark(#fbf8ee,#272520);--rule:#9cc3e6;--red:#e05656}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation}.stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tfs{position:absolute;left:8%;top:22%;width:6%;aspect-ratio:1;border-radius:12px;pointer-events:auto}
+.online{display:flex;flex-direction:column;align-items:center;gap:8px}.online[hidden]{display:none}.online input{font:inherit;font-size:22px;width:150px;text-align:center;text-transform:uppercase;border:3px solid #1d1d1d;border-radius:10px;padding:4px;letter-spacing:4px}.code{font:400 40px "Permanent Marker",cursive;letter-spacing:6px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Patrick Hand",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1500px;margin:0 auto;padding:clamp(8px,2vw,24px) max(3vw,10px)}
 .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;justify-content:center}.top h1{font-size:clamp(22px,3.4vw,38px)}.top .sub{font-size:16px;margin:0 0 8px}
@@ -47,7 +52,12 @@ kbd{font:inherit;border:2px solid currentColor;border-radius:5px;padding:0 5px;f
 .pad{position:absolute;top:8px;right:12px;font-size:15px;color:#1d1d1d;opacity:.7}
 @media(max-width:760px){.ctrls{grid-template-columns:minmax(0,1fr)}}
 .touch{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;touch-action:none}
-body.is-touch .touch{display:block}body.is-touch .kbtn{display:none}
+body.is-touch .touch{display:block}
+.touch2{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;touch-action:none}
+body.is-touch.two-p .touch{display:none}body.is-touch.two-p .touch2{display:block}
+.joy.j2{left:auto;width:16%;bottom:4%}
+.tb.t2{width:8.5%;aspect-ratio:1;opacity:.85;font-size:clamp(9px,1.3vw,15px)}
+.pl{position:absolute;bottom:44%;font:400 clamp(12px,1.8vw,20px) "Permanent Marker",cursive;color:#1d1d1d;background:#fff;border:2px solid #1d1d1d;border-radius:8px;padding:0 8px}.p1l{left:2%}.p2l{right:2%}body.is-touch .kbtn{display:none}
 .joy{position:absolute;left:3%;bottom:5%;width:21%;aspect-ratio:1;border-radius:50%;border:3px solid #1d1d1d;background:#ffffffb0;pointer-events:auto;touch-action:none}
 .knob{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;border-radius:50%;background:#1d1d1d;opacity:.8;transform:translate(-50%,-50%)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;border:3px solid #1d1d1d;border-radius:50%;background:#fffffff0;display:flex;align-items:center;justify-content:center;font:400 clamp(10px,1.6vw,18px)/1 "Permanent Marker",cursive;color:#1d1d1d;box-shadow:2px 2px 0 #1d1d1d;user-select:none;-webkit-user-select:none;padding:0;min-height:0}
@@ -74,6 +84,21 @@ body.is-touch .stage{touch-action:none}
 <button class="tb" data-b="u" style="right:28.5%;bottom:5%;width:9.5%;aspect-ratio:1">Jump</button>
 <button class="tb sup" data-b="x" style="right:3.5%;bottom:40%;width:10.5%;aspect-ratio:1">Super</button>
 <button class="tb tpause" id="tpause">II</button>
+<button class="tb tfs" id="tfs" aria-label="Full screen">⛶</button>
+</div>
+<div class="touch2" id="touch2">
+<div class="pl p1l">P1</div><div class="pl p2l">P2</div>
+<div class="joy j2" data-p="0" style="left:2%"><div class="knob"></div></div>
+<button class="tb t2" data-p="0" data-b="p" style="left:19%;bottom:4%">Punch</button>
+<button class="tb t2" data-p="0" data-b="k" style="left:27%;bottom:15%">Kick</button>
+<button class="tb t2" data-p="0" data-b="s" style="left:19%;bottom:26%">Spec</button>
+<button class="tb t2 sup" data-p="0" data-b="x" style="left:27%;bottom:37%">Super</button>
+<div class="joy j2" data-p="1" style="right:2%"><div class="knob"></div></div>
+<button class="tb t2" data-p="1" data-b="p" style="right:19%;bottom:4%">Punch</button>
+<button class="tb t2" data-p="1" data-b="k" style="right:27%;bottom:15%">Kick</button>
+<button class="tb t2" data-p="1" data-b="s" style="right:19%;bottom:26%">Spec</button>
+<button class="tb t2 sup" data-p="1" data-b="x" style="right:27%;bottom:37%">Super</button>
+<button class="tb tpause" id="tpause2" style="right:46.5%;top:24%">II</button>
 </div>
 <div class="keys" id="keys" hidden><div class="kin">
 <h2>Keys</h2>
@@ -82,7 +107,7 @@ body.is-touch .stage{touch-action:none}
 <div><h3>Player 2</h3><p><kbd>←</kbd> <kbd>→</kbd> move</p><p><kbd>↑</kbd> jump · <kbd>↓</kbd> block</p><p><kbd>,</kbd> punch · <kbd>.</kbd> kick</p><p><kbd>/</kbd> special</p><p><kbd>Enter</kbd> super</p></div>
 <div><h3>Controller</h3><p>Stick move · down block</p><p>A jump</p><p>X punch · Y kick</p><p>B special</p><p>RB super</p></div>
 </div>
-<p class="khint">On a phone: joystick to move (up jumps, down blocks), buttons on the right to fight.<br>Super works when the power bar is full. <kbd>P</kbd> or Start pauses and shows this.</p>
+<p class="khint">Online: press Online (2 phones), one player creates a room and the other joins with the code.<br>On a phone: joystick to move (up jumps, down blocks), buttons to fight. In 2 Players, Player 1 uses the left side and Player 2 the right side.<br>Super works when the power bar is full. <kbd>P</kbd> or Start pauses and shows this.</p>
 <button id="kclose">Back to the game</button>
 </div></div>
 <div class="menu" id="menu">
@@ -90,7 +115,13 @@ body.is-touch .stage{touch-action:none}
 <p id="mText">Pick your fighter. Tournament: beat 4 fighters, then the final boss.</p>
 <div class="pick"><span>Player 1</span><div class="btns" id="pk0"></div></div>
 <div class="pick"><span id="p2lab">Player 2</span><div class="btns" id="pk1"></div></div>
-<div class="btns" id="mainBtns"><button id="b3" class="big">Tournament</button><button id="b1">1 Player (vs computer)</button><button id="b2">2 Players</button></div>
+<div class="btns" id="mainBtns"><button id="b3" class="big">Tournament</button><button id="b1">1 Player (vs computer)</button><button id="b2">2 Players</button><button id="b4">Online (2 phones)</button></div>
+<div class="online" id="onlineBox" hidden>
+<p id="onMsg" style="margin:0">Play against a friend on another phone</p>
+<div class="btns" id="onStart"><button id="bHost" class="big">Create room</button><span style="align-self:center">or</span><input id="joinCode" maxlength="4" placeholder="CODE" autocomplete="off"><button id="bJoin">Join</button></div>
+<div class="code" id="onCode"></div>
+<div class="btns"><button id="bOnAgain" class="big" hidden>Play again</button><button id="bOnBack">Back</button></div>
+</div>
 <div class="btns" id="tourBtns" hidden><button id="bNext" class="big">Next fight</button><button id="bQuit">Quit to menu</button></div>
 <p style="font-size:15px;opacity:.7">Game controller: plug it in and press any button · <button id="mkeys" style="font-size:15px;min-height:36px;padding:0 12px;box-shadow:2px 2px 0 #1d1d1d">See keys</button></p>
 </div>
@@ -130,7 +161,7 @@ const menu=document.getElementById('menu'),mTitle=document.getElementById('mTitl
 const b1=document.getElementById('b1'),b2=document.getElementById('b2'),padInfo=document.getElementById('padInfo');
 const FONT='"Patrick Hand",sans-serif',MARK='"Permanent Marker",cursive';
 let actx=null;
-function beep(f,d,type,vol){if(!actx)return;try{const o=actx.createOscillator(),g=actx.createGain();o.type=type||'square';o.frequency.value=f;g.gain.value=vol||.06;g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+let sndQ=[];function beep(f,d,type,vol){if(mode===4)sndQ.push([f,d,type,vol]);if(!actx)return;try{const o=actx.createOscillator(),g=actx.createGain();o.type=type||'square';o.frequency.value=f;g.gain.value=vol||.06;g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 
 // ---- moves ----
 const MOVES={
@@ -167,7 +198,7 @@ let blades=[],domainT=0,domainBy=null,domainKind='swords',projs=[];
 let mode=null,phase='menu',round=1,timer=60,frame=0,tick=0,freeze=0,banner=null,bannerT=0,shake=0,sparks=[],crumbs=[],eraser=null,paused=false,winner=null,msgT=0;
 
 // ---- input ----
-const keys=new Set(),taps=new Set(),prev=[{},{}];const T={h:{},taps:new Set()};
+const keys=new Set(),taps=new Set(),prev=[{},{}];const T={h:{},taps:new Set()},TA2=[{h:{},taps:new Set()},{h:{},taps:new Set()}];
 const MAP=[{l:['KeyA'],r:['KeyD'],u:['KeyW'],d:['KeyS'],p:['KeyF'],k:['KeyG'],s:['KeyH'],x:['Space']},
  {l:['ArrowLeft'],r:['ArrowRight'],u:['ArrowUp'],d:['ArrowDown'],p:['Comma'],k:['Period'],s:['Slash'],x:['Enter','NumpadEnter']}];
 addEventListener('keydown',e=>{if(phase!=='menu'&&(e.code.startsWith('Arrow')||e.code==='Space'||e.code==='Slash'||e.code==='Enter'))e.preventDefault();if(!e.repeat)taps.add(e.code);keys.add(e.code);if(e.code==='KeyP'&&phase==='fight')showKeys(keysEl.hidden);if(e.code==='Escape'&&!keysEl.hidden)showKeys(false)});
@@ -181,7 +212,7 @@ function readInput(i){
  const ps=pads(),pad=ps[i];
  if(pad){const b=n=>pad.buttons[n]&&pad.buttons[n].pressed?1:0,ax=pad.axes[0]||0,ay=pad.axes[1]||0;
   o.l|=b(14)||ax<-.4;o.r|=b(15)||ax>.4;o.d|=b(13)||ay>.5;o.u|=b(0)||b(12);o.p|=b(2);o.k|=b(3);o.s|=b(1);o.x|=b(5)||b(7)||b(4)}
- if(i===0){for(const n in T.h)if(T.h[n])o[n]=1;for(const n of T.taps)tap[n]=1}
+ if(i===0||i===1){const Tx=(mode===2&&isTouch)?(i===0?TA2[0]:TA2[1]):(i===0?T:null);if(Tx){for(const n in Tx.h)if(Tx.h[n])o[n]=1;for(const n of Tx.taps)tap[n]=1}}
  const pr=prev[i],out={...o};for(const n of['u','p','k','s','x'])out[n+'P']=(o[n]&&!pr[n])||tap[n]?1:0;prev[i]=o;return out}
 function anyPadStart(){const ps=pads();let s=false;for(const p of ps)if(p.buttons[9]&&p.buttons[9].pressed)s=true;const r=s&&!startPrev;startPrev=s;return r}
 
@@ -251,7 +282,7 @@ function tryHit(f,o,m){
 }
 function endRound(w){phase='ko';msgT=0;winner=w;w.wins++;freeze=20;beep(110,.6,'sawtooth',.1)}
 function resetRound(){const[a,b]=P;Object.assign(a,{x:380,y:GROUND,vx:0,vy:0,face:1,hp:a.maxHp,st:'idle',t:0,mv:null,alpha:1,victory:false});Object.assign(b,{x:900,y:GROUND,vx:0,vy:0,face:-1,hp:b.maxHp,st:'idle',t:0,mv:null,alpha:1,victory:false});timer=60;tick=0;sparks=[];crumbs=[];eraser=null;blades=[];projs=[];P.forEach(p=>p.buff=0);domainT=0;domainBy=null;phase='intro';msgT=0}
-function newMatch(m){document.body.classList.add('playing');mode=m;round=1;build();P.forEach(p=>{p.wins=0;p.pow=0});menu.hidden=true;resetRound();if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}}
+function newMatch(m){document.body.classList.add('playing');document.body.classList.toggle('two-p',m===2);mode=m;round=1;build();P.forEach(p=>{p.wins=0;p.pow=0});menu.hidden=true;resetRound();if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}}
 
 // ---- drawing helpers ----
 let seed=1;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647-.5}
@@ -420,13 +451,14 @@ function drawEraser(){if(!eraser)return;const e=eraser;c.save();c.translate(e.x,
 
 // ---- main loop ----
 function step(){
+ if(mode===5){frame++;if(phase!=='menu'&&net.conn&&net.conn.open){const o=readInput(0);taps.clear();T.taps.clear();try{net.conn.send({t:'in',o})}catch(e){}}draw();requestAnimationFrame(step);return}
  frame++;if(frame%7===0)seed=(seed+frame*31)%2147483647||1;
  if(anyPadStart()&&phase==='fight')showKeys(keysEl.hidden);
  const n=pads().length;padInfo.textContent=n?(n+' controller'+(n>1?'s':'')+' connected'):'';if(frame%30===0)document.body.dataset.s=phase+'|r'+round+'|'+P.map(p=>Math.round(p.hp)+'/'+p.wins+'/'+Math.round(p.pow)).join('|');
  if(!paused&&phase!=='menu'){
   if(freeze>0)freeze--;
   else{
-   const i0=readInput(0),i1=mode===2?readInput(1):cpu(P[1],P[0]);taps.clear();T.taps.clear();
+   const i0=readInput(0),i1=mode===2?readInput(1):mode===4?takeGuest():cpu(P[1],P[0]);taps.clear();T.taps.clear();TA2[0].taps.clear();TA2[1].taps.clear();
    const live=phase==='fight';
    const z={l:0,r:0,u:0,d:0,p:0,k:0,s:0,x:0};
    update(P[0],P[1],live?(mode===0?cpu(P[0],P[1]):i0):z);update(P[1],P[0],live?i1:z);
@@ -475,6 +507,7 @@ function step(){
    if(msgT>270){if(P[0].wins>=2||P[1].wins>=2){phase='over';msgT=0;showMenu(true)}else{round++;resetRound()}}
   }
  }
+ if(mode===4&&net.conn&&net.conn.open&&frame%2===0)sendSnap();
  draw();requestAnimationFrame(step)}
 
 function draw(){
@@ -486,6 +519,7 @@ function draw(){
  for(const s of sparks){const k=1+s.t/12,sz=(28+s.big*10)*k;c.save();c.translate(s.x,s.y);c.rotate(-.15);c.globalAlpha=1-s.t/28;c.strokeStyle='#222';c.lineWidth=4;c.beginPath();
   for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r=i%2?sz*.55:sz;c.lineTo(Math.cos(a)*r*1.4,Math.sin(a)*r)}c.closePath();c.fillStyle=s.word==='BLOCK'?'#cfe3ff':'#ffe36e';c.fill();c.stroke();
   c.fillStyle='#222';c.font=Math.round(16+s.big*8)+'px '+MARK;c.textAlign='center';c.fillText(s.word,0,8);c.restore()}
+ if(mode===4||mode===5){const me=mode===4?P[0]:P[1];if(me&&me.alpha>0){c.save();c.fillStyle='#e05656';c.font='26px '+MARK;c.textAlign='center';c.fillText('YOU',me.x,me.y-360);c.beginPath();c.moveTo(me.x-10,me.y-350);c.lineTo(me.x+10,me.y-350);c.lineTo(me.x,me.y-336);c.closePath();c.fill();c.restore()}}
  drawEraser();
  bars();
  if(banner&&bannerT>0){bannerT--;const k=Math.min(1,(60-bannerT)/8);c.fillStyle='rgba(34,34,34,'+(.25*k)+')';c.fillRect(0,0,W,H);bigText(banner.text,360,Math.round(70*k)||1,-.06);if(MOVES[banner.who.sup].domain)bigText('DOMAIN EXPANSION',270,Math.round(40*k)||1,-.06)}
@@ -497,6 +531,7 @@ function draw(){
 const mainBtns=document.getElementById('mainBtns'),tourBtns=document.getElementById('tourBtns'),picks=[...document.querySelectorAll('.pick')];
 function menuMode(t){mainBtns.hidden=t;tourBtns.hidden=!t;picks.forEach(x=>x.hidden=t)}
 function showMenu(over){menu.hidden=false;document.body.classList.remove('playing');menuMode(false);
+ if(over&&(mode===4||mode===5)){const w=P[0].wins>=2?P[0]:P[1],me=mode===4?P[0]:P[1];mTitle.textContent=w.name+' WINS!';mText.textContent=w===me?'You won the online battle!':'Your friend won this time.';onlineUI(mode===4?'again':'wait');return}
  if(over&&mode===3&&tour){const won=P[0].wins>=2,them=NAMES[P[1].id];
   if(won&&tour.i<4){const nx=tour.list[tour.i+1];mTitle.textContent='You beat '+them+'!';mText.textContent='Fight '+(tour.i+2)+' of 5: '+NAMES[pick[0]]+' vs '+NAMES[nx]+(nx==='blank'?'. The final boss!':'');menuMode(true);return}
   if(won){unlocked=true;try{localStorage.setItem('sb_blank','1')}catch(e){}renderPick();tour=null;mTitle.textContent='TOURNAMENT CHAMPION!';mText.textContent='You beat the Blank King! He is now unlocked in the fighter picker.';return}
@@ -508,30 +543,87 @@ document.getElementById('menu').addEventListener('click',e=>{const b=e.target.cl
 const keysEl=document.getElementById('keys'),kbtn=document.getElementById('kbtn');
 var isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0||location.hash.includes('touch');
 if(isTouch)document.body.classList.add('is-touch');
-{const joy=document.getElementById('joy'),knob=document.getElementById('knob');let jid=null;
+{function bindJoy(joy,Tx){const knob=joy.querySelector('.knob');let jid=null;
  const setJ=(dx,dy)=>{const r=joy.clientWidth/2,m=Math.hypot(dx,dy),k=m>r?r/m:1;dx*=k;dy*=k;knob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';
-  const t=r*.35,was=T.h.u;T.h.l=dx<-t?1:0;T.h.r=dx>t?1:0;T.h.d=dy>r*.5?1:0;T.h.u=dy<-r*.55?1:0;if(T.h.u&&!was)T.taps.add('u')};
+  const t=r*.35,was=Tx.h.u;Tx.h.l=dx<-t?1:0;Tx.h.r=dx>t?1:0;Tx.h.d=dy>r*.5?1:0;Tx.h.u=dy<-r*.55?1:0;if(Tx.h.u&&!was)Tx.taps.add('u')};
  const at=e=>{const b=joy.getBoundingClientRect();setJ(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)};
  joy.addEventListener('pointerdown',e=>{e.preventDefault();jid=e.pointerId;try{joy.setPointerCapture(jid)}catch(_){}at(e)});
  joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)at(e)});
- const end=e=>{if(e.pointerId!==jid)return;jid=null;setJ(0,0);T.h.l=T.h.r=T.h.u=T.h.d=0};
- joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);
- for(const b of document.querySelectorAll('.tb[data-b]')){const n=b.dataset.b;
-  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}T.h[n]=1;T.taps.add(n);b.classList.add('on')});
-  const up=()=>{T.h[n]=0;b.classList.remove('on')};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
- document.getElementById('tpause').addEventListener('click',()=>showKeys(keysEl.hidden));
+ const end=e=>{if(e.pointerId!==jid)return;jid=null;setJ(0,0);Tx.h.l=Tx.h.r=Tx.h.u=Tx.h.d=0};
+ joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end)}
+ function bindBtn(b,Tx){const n=b.dataset.b;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}Tx.h[n]=1;Tx.taps.add(n);b.classList.add('on')});
+  const up=()=>{Tx.h[n]=0;b.classList.remove('on')};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
+ bindJoy(document.getElementById('joy'),T);
+ for(const b of document.querySelectorAll('#touch .tb[data-b]'))bindBtn(b,T);
+ for(const j of document.querySelectorAll('#touch2 .joy'))bindJoy(j,TA2[+j.dataset.p]);
+ for(const b of document.querySelectorAll('#touch2 .tb[data-b]'))bindBtn(b,TA2[+b.dataset.p]);
+ document.getElementById('tpause2').addEventListener('pointerdown',e=>{e.preventDefault();showKeys(keysEl.hidden)});
+ document.getElementById('touch2').addEventListener('contextmenu',e=>e.preventDefault());
+ document.getElementById('tpause').addEventListener('pointerdown',e=>{e.preventDefault();showKeys(keysEl.hidden)});
  document.getElementById('touch').addEventListener('contextmenu',e=>e.preventDefault());}
-function showKeys(on){keysEl.hidden=!on;kbtn.setAttribute('aria-expanded',on);if(phase==='fight'||phase==='intro'||phase==='ko')paused=on}
+function showKeys(on){keysEl.hidden=!on;kbtn.setAttribute('aria-expanded',on);if((phase==='fight'||phase==='intro'||phase==='ko')&&mode!==4&&mode!==5)paused=on}
 kbtn.addEventListener('click',()=>showKeys(keysEl.hidden));
 document.getElementById('kclose').addEventListener('click',()=>showKeys(false));
 document.getElementById('mkeys').addEventListener('click',()=>showKeys(true));
+// ---------- online play (two phones) ----------
+const net={peer:null,conn:null,gin:{},gtap:{}};
+const onlineBox=document.getElementById('onlineBox'),onMsg=document.getElementById('onMsg'),onCode=document.getElementById('onCode'),onStart=document.getElementById('onStart'),bOnAgain=document.getElementById('bOnAgain');
+function onlineUI(st,msg){mainBtns.hidden=true;picks.forEach(x=>x.hidden=st!=='start');onlineBox.hidden=false;onStart.hidden=st!=='start';bOnAgain.hidden=st!=='again';if(st!=='again'&&st!=='wait')onCode.textContent='';
+ if(msg)onMsg.textContent=msg;else if(st==='start')onMsg.textContent='Pick your fighter (Player 1 row), then create a room or type your friend\'s code';else if(st==='wait')onMsg.textContent='Waiting for your friend to start the next battle...'}
+function closeOnline(){try{net.conn&&net.conn.close()}catch(e){}try{net.peer&&net.peer.destroy()}catch(e){}net.conn=null;net.peer=null;onlineBox.hidden=true;mainBtns.hidden=false;picks.forEach(x=>x.hidden=false);if(mode===4||mode===5){mode=null;phase='menu'}}
+function loadPeer(){return new Promise((ok,no)=>{if(window.Peer)return ok();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('load'));document.head.appendChild(sc)})}
+const offlineMsg='Online play needs an internet connection, and works from your GitHub link (not inside Claude).';
+function takeGuest(){const o={...net.gin};for(const n of['u','p','k','s','x']){o[n+'P']=net.gtap[n]?1:0;net.gtap[n]=0}return o}
+function snapF(f){return{x:f.x,y:f.y,vx:f.vx,face:f.face,hp:f.hp,maxHp:f.maxHp,pow:f.pow,st:f.st,t:f.t,mvName:f.mv?f.mvName:null,wins:f.wins,alpha:f.alpha,walk:f.walk,buff:f.buff||0,victory:f.victory}}
+function sendSnap(){const ix=o=>o===P[0]?0:o===P[1]?1:-1;
+ try{net.conn.send({t:'s',P:P.map(snapF),phase,round,timer,msgT,freeze,shake,arena,domainT,domainKind,dby:ix(domainBy),win:ix(winner),
+  blades,projs:projs.map(q=>({x:q.x,y:q.y,vx:q.vx,kind:q.kind,t:q.t})),sparks,crumbs,eraser,banner:banner?{text:banner.text,who:ix(banner.who)}:null,bannerT,snd:sndQ});}catch(e){}sndQ=[]}
+let lastHpMe=null;
+function applySnap(m){if(!P.length)return;m.P.forEach((d,i)=>{const f=P[i];Object.assign(f,d);f.mv=d.mvName?MOVES[d.mvName]:null});
+ const prevPhase=phase;phase=m.phase;round=m.round;timer=m.timer;msgT=m.msgT;freeze=m.freeze;shake=m.shake;arena=m.arena;domainT=m.domainT;domainKind=m.domainKind;domainBy=m.dby>=0?P[m.dby]:null;winner=m.win>=0?P[m.win]:null;
+ blades=m.blades;projs=m.projs;sparks=m.sparks;crumbs=m.crumbs;eraser=m.eraser;banner=m.banner?{text:m.banner.text,who:P[m.banner.who]||P[0]}:null;bannerT=m.bannerT;
+ for(const b of m.snd||[])beep(...b);
+ const me=P[1];if(lastHpMe!==null&&me.hp<lastHpMe&&navigator.vibrate)try{navigator.vibrate(30)}catch(e){}lastHpMe=me.hp;
+ if(phase==='over'&&prevPhase!=='over')showMenu(true)}
+function wire(conn,host){net.conn=conn;
+ conn.on('data',m=>{if(!m||typeof m!=='object')return;
+  if(host){if(m.t==='hello'){if(ROSTER[m.pick])pick[1]=m.pick;startOnlineMatch()}else if(m.t==='in'){const o=m.o||{};for(const n of['l','r','u','d','p','k','s','x'])net.gin[n]=o[n]?1:0;for(const n of['u','p','k','s','x'])if(o[n+'P'])net.gtap[n]=1}}
+  else{if(m.t==='start'){pick[0]=m.p0;pick[1]=m.p1;arena=m.arena;menu.hidden=true;onlineBox.hidden=true;document.body.classList.add('playing');document.body.classList.remove('two-p');mode=5;round=1;build();resetRound();lastHpMe=null;if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}}else if(m.t==='s')applySnap(m)}});
+ conn.on('close',()=>{const wasPlaying=phase!=='menu'&&phase!=='over';closeOnline();showMenuBasic('Connection lost',wasPlaying?'Your friend left the battle.':'The online room closed.')});
+ conn.on('open',()=>{if(!host)conn.send({t:'hello',pick:pick[0]})})}
+function showMenuBasic(t,x){menu.hidden=false;mTitle.textContent=t;mText.textContent=x;document.body.classList.remove('playing')}
+function startOnlineMatch(){arena='lined';tour=null;try{net.conn.send({t:'start',p0:pick[0],p1:pick[1],arena})}catch(e){}onlineBox.hidden=true;net.gin={};net.gtap={};newMatch(4)}
+document.getElementById('b4').addEventListener('click',()=>{mTitle.textContent='Online battle';onlineUI('start')});
+document.getElementById('bOnBack').addEventListener('click',()=>{closeOnline();mTitle.textContent='Stick Battle';mText.textContent='Pick your fighter. Tournament: beat 4 fighters, then the final boss.'});
+bOnAgain.addEventListener('click',()=>{if(net.conn&&net.conn.open)startOnlineMatch()});
+document.getElementById('bHost').addEventListener('click',async()=>{onMsg.textContent='Making a room...';try{await loadPeer()}catch(e){onMsg.textContent=offlineMsg;return}
+ const code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+ try{net.peer=new Peer('stickbattle-'+code)}catch(e){onMsg.textContent=offlineMsg;return}
+ net.peer.on('open',()=>{onStart.hidden=true;onCode.textContent=code;onMsg.textContent='Tell your friend this room code. They press Online, type it and press Join.'});
+ net.peer.on('connection',conn=>{if(net.conn){conn.close();return}wire(conn,true);onMsg.textContent='Friend joined! Starting...'});
+ net.peer.on('error',e=>{onMsg.textContent=(e&&e.type==='unavailable-id')?'That room code is busy. Press Back and try again.':offlineMsg})});
+document.getElementById('bJoin').addEventListener('click',async()=>{const code=document.getElementById('joinCode').value.trim().toUpperCase();if(code.length!==4){onMsg.textContent='Type the 4-letter room code from your friend.';return}
+ onMsg.textContent='Joining room '+code+'...';try{await loadPeer()}catch(e){onMsg.textContent=offlineMsg;return}
+ try{net.peer=new Peer()}catch(e){onMsg.textContent=offlineMsg;return}
+ net.peer.on('open',()=>{const conn=net.peer.connect('stickbattle-'+code,{reliable:false,serialization:'json'});wire(conn,false);setTimeout(()=>{if(!conn.open&&net.conn===conn)onMsg.textContent='Could not find room '+code+'. Check the code and try again.'},8000)});
+ net.peer.on('error',e=>{onMsg.textContent=(e&&e.type==='peer-unavailable')?'Could not find room '+code+'. Check the code and try again.':offlineMsg})});
+// full screen
+{const fsb=document.getElementById('tfs');const can=document.fullscreenEnabled||document.webkitFullscreenEnabled;if(!can)fsb.style.display='none';
+ fsb.addEventListener('pointerdown',async e=>{e.preventDefault();try{const el=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement){await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{await (el.requestFullscreen||el.webkitRequestFullscreen).call(el);try{await screen.orientation.lock('landscape')}catch(_){}}}catch(_){}})}
+// stop double-tap zoom and pinch
+for(const id of['touch','touch2']){const el=document.getElementById(id);for(const ev of['touchstart','touchend','touchmove'])el.addEventListener(ev,e=>{if(e.target.closest('.tb,.joy'))e.preventDefault()},{passive:false})}
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<350&&document.body.classList.contains('playing'))e.preventDefault();lastTouchEnd=now},{passive:false});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 function startTour(){const pool=STARTERS.filter(k=>k!==pick[0]).sort(()=>Math.random()-.5).slice(0,4);tour={list:pool.concat('blank'),i:0};pick[1]=tour.list[0];arena='lined';newMatch(3)}
 function nextTour(){tour.i++;pick[1]=tour.list[tour.i];arena=pick[1]==='blank'?'blank':'lined';newMatch(3)}
 document.getElementById('b3').addEventListener('click',startTour);
 document.getElementById('bNext').addEventListener('click',nextTour);
 document.getElementById('bQuit').addEventListener('click',()=>{tour=null;menuMode(false);mTitle.textContent='Stick Battle';mText.textContent='Pick how you want to play';renderPick()});
-b1.addEventListener('click',()=>{arena='lined';tour=null;newMatch(1)});
-b2.addEventListener('click',()=>{arena='lined';tour=null;newMatch(2)});
+b1.addEventListener('click',()=>{closeOnline();arena='lined';tour=null;newMatch(1)});
+b2.addEventListener('click',()=>{closeOnline();arena='lined';tour=null;newMatch(2)});
 if(location.hash.startsWith('#demo')){const h=location.hash.split('-');if(h[1]&&ROSTER[h[1]])pick[0]=h[1];pick[1]=h[2]&&ROSTER[h[2]]?h[2]:'kos';if(pick[1]==='blank')arena='blank';newMatch(0)}
 requestAnimationFrame(step);
 }

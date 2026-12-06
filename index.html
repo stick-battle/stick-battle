@@ -34,11 +34,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .grid.cgrid{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:4px}.cgrid .fc[aria-pressed=true]{background:#fff6c8;outline:4px solid #1d1d1d}
 .cgrid .fc canvas{aspect-ratio:16/10}
 .ftag{font:400 clamp(11px,3cqh,14px) "Patrick Hand",sans-serif;background:#ffd23f;border:2px solid #1d1d1d;border-radius:8px;padding:0 6px;margin-left:6px;vertical-align:middle}.fst{font-size:clamp(14px,4.6cqh,20px);margin-left:6px}
-.ftwo{display:grid;grid-template-columns:clamp(110px,38cqh,170px) minmax(0,1fr);gap:10px;align-items:start}.fframe{border:3px solid #1d1d1d;border-radius:12px;background:#fffdf3;overflow:hidden}.fframe canvas{position:static;width:100%;height:auto;aspect-ratio:30/29;display:block}
+.ftwo{display:grid;grid-template-columns:clamp(110px,38cqh,170px) minmax(0,1fr);gap:10px;align-items:start}.fframe{border:3px solid #1d1d1d;border-radius:12px;background:#fffdf3;overflow:hidden}.fframe canvas{position:static;width:100%;height:auto;aspect-ratio:30/25;display:block}
 .fpic button{margin-top:5px;width:100%;background:#ffd23f;min-height:clamp(28px,8cqh,38px);font-size:clamp(13px,3.8cqh,17px);padding:0 4px;box-shadow:3px 3px 0 #1d1d1d}.flock{margin:5px 0 0;font-size:clamp(12px,3.3cqh,15px);text-align:center}
 .finfo{font-size:clamp(12px,3.4cqh,15px);line-height:1.2}.finfo p{margin:0 0 4px}.fbars{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-bottom:5px}.fbar{display:flex;align-items:center;gap:6px;line-height:1.1}.fbar span{width:3.4em}
 .fbar i,.fnext i{flex:1;height:9px;border:2px solid #1d1d1d;border-radius:6px;background:#fff;overflow:hidden;display:block}.fbar u,.fnext u{display:block;height:100%;text-decoration:none}.fnext u{background:#ffd23f}
 .fmoves{border:3px solid #1d1d1d;border-radius:10px;background:#fff;padding:2px 8px;margin-bottom:4px}.fmv{line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fmv b{display:inline-block;min-width:4.4em;font:400 .9em "Permanent Marker",cursive}.fmv em{font-style:normal;opacity:.6}
+.gtabs{display:flex;gap:6px;justify-content:center;margin:-2px 0 4px}.gtabs button{min-height:clamp(24px,7cqh,32px);padding:0 10px;font-size:clamp(12px,3.4cqh,15px);box-shadow:2px 2px 0 #1d1d1d;background:#fff}.gtabs button[aria-pressed=true]{background:#ffd23f}.gtabs small{opacity:.6}.fc.soon canvas{filter:brightness(0) opacity(.75)}.ftag.fsoon{background:#ffe0e0}#chal h2.st{font-size:clamp(16px,5.4cqh,34px)}#chal .ctwo{gap:8px}#chal .cside{padding:4px 10px}#chal .btns button,#chal .btns input{min-height:clamp(28px,8.5cqh,44px)}.fpic #bFightAs{white-space:nowrap;font-size:clamp(11px,3.3cqh,14px);padding:0 2px}
+.ftag.fsty{background:#e8f0ff;margin-left:2px}.flk{background:#eee}.fshadow canvas{filter:brightness(0) opacity(.82)}.funl{margin-top:6px!important}.funl b{font:400 1.05em "Permanent Marker",cursive}.fpic #bEarn{background:#fff}
 .fline{line-height:1.25}.ftip{opacity:.75}.fnext{display:flex;align-items:center;gap:8px;font-size:clamp(12px,3.4cqh,15px)}.fnext i{height:12px}#cUnlock{margin:4px 0 0}
 
 .cside{background:#fff;border:3px solid #1d1d1d;border-radius:12px;padding:6px 10px}.cside h3{font:400 clamp(15px,4.6cqh,24px) "Permanent Marker",cursive;margin:0 0 4px}
@@ -59,6 +61,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6cqw,16px);width:min(100%,900px)}
 .mode{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:clamp(6px,1.8cqh,14px) clamp(8px,1.4cqw,16px);min-height:0;border-radius:14px 18px 12px 16px}
 .mode b{font:400 clamp(15px,4.4cqh,26px)/1.1 "Permanent Marker",cursive}.mode span{font-size:clamp(12px,3cqh,17px);opacity:.75;line-height:1.2}
+.mode.fmode{background:#fff3c4;position:relative}.mode.fmode i{position:absolute;right:-6px;top:-8px;background:#e53935;color:#fff;font:400 12px "Permanent Marker",cursive;border:2px solid #1d1d1d;border-radius:10px;padding:1px 7px;transform:rotate(8deg)}.mode.fmode i[hidden]{display:none}.mode.fmode b u{text-decoration:none;color:#f0b400;-webkit-text-stroke:.6px #1d1d1d}
 .mode.tourm{grid-column:span 2;grid-row:span 2;background:#ffd23f;justify-content:center}.mode.tourm b{font-size:clamp(22px,7.5cqh,44px)}
 .opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:clamp(13px,3.2cqh,18px)}
 .opts button,.seg button{font-size:clamp(13px,3.2cqh,17px);min-height:clamp(30px,8cqh,44px);padding:0 12px;box-shadow:2px 2px 0 #1d1d1d}
@@ -166,11 +169,11 @@ body.is-touch .stage{touch-action:none}
 <button class="mode tourm" data-m="tour"><b>Tournament</b><span>Beat 4 fighters, then the final boss</span></button>
 <button class="mode" data-m="cpu"><b>Vs Computer</b><span>One quick fight</span></button>
 <button class="mode" data-m="2p"><b>2 Players</b><span>Same keyboard or phone</span></button>
+<button class="mode fmode" id="bChal"><b id="bChalT">Fighters</b><span>Moves, stars and unlocks</span><i id="bChalNew" hidden>NEW</i></button>
 <button class="mode" data-m="online"><b>Online</b><span>Pick a player to fight</span></button>
-<button class="mode" data-m="learn"><b>How to play</b><span>Quick practice</span></button>
 </div>
 <div class="opts"><span>Computer:</span><span class="seg" id="diffSeg"><button data-d="easy">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></span>
-<button id="bChal">Fighters</button><button id="bRec">My Records</button><button id="bUpd" hidden style="background:#ffd23f">Update game</button><button id="bMute"></button><button id="mkeys">See keys</button></div>
+<button id="bLearn">How to play</button><button id="bRec">My Records</button><button id="bUpd" hidden style="background:#ffd23f">Update game</button><button id="bMute"></button><button id="mkeys">See keys</button></div>
 <p class="unl" id="unl"></p>
 </div>
 <div class="scr" id="sel" hidden>
@@ -180,6 +183,7 @@ body.is-touch .stage{touch-action:none}
 </div>
 <div class="scr" id="chal" hidden>
 <h2 class="st" id="chalTitle">Fighters</h2>
+<div class="gtabs" id="gtabs"></div>
 <div class="ctwo"><div class="grid cgrid" id="cgrid"></div>
 <div class="cside"><h3 id="cName"></h3><div id="cList"></div><p id="cUnlock"></p></div></div>
 <div class="btns"><button id="bChalBack" class="big">Back</button><input id="codeIn" maxlength="10" placeholder="Secret code" autocomplete="off" spellcheck="false" style="width:150px"><button id="bCodeOk">Enter code</button></div>
@@ -299,7 +303,8 @@ function mk(id,name,x,face,special,sup){return{id,name,x,y:GROUND,vx:0,vy:0,face
 const ROSTER={rookie:['ROOKIE','rush','superR','punch'],jo:['BOXER JO','jabs','superJ','punch'],kos:['KING OF SWORDS','slash','domain','poke'],cards:['CARDS','cardtoss','dCards','cardslash'],fire:['FIRE','fireball','flamespin','punch'],glacier:['GLACIER MAN','iceshard','dIce','icejab'],yee:['MASTER YEE','flykick','beardwhip','punch'],burrito:['BURRITO EATER','bonk','mega','punch'],blank:['BLANK KING','pagerip','dBlank','punch'],skip:['MR. SKIP','skiptoss','superSkip','punch'],keys:['KEYS','keyspin','unlock','poke'],army:['TINY ARMY','swarm','dGiants','punch'],surprise:['KING OF SURPRISE ATTACKS','sneak','dClones','poke']};
 const STARTERS=['rookie','jo','kos','cards','fire','glacier','yee','burrito'],TRICKS=['skip','keys','army','surprise'];let arena='lined',tour=null,unlocked=false;try{unlocked=localStorage.getItem('sb_blank')==='1'}catch(e){}
 const pick=['rookie','jo'];let P=[];
-function build(){P=[0,1].map(i=>{const r=ROSTER[pick[i]],f=mk(pick[i],r[0],i?900:380,i?-1:1,r[1],r[2]);f.punch=r[3];f.maxHp=pick[i]==='blank'?150:100;f.hp=f.maxHp;return f})}build();
+const STATS={rookie:[100,6],jo:[90,7],kos:[115,5],cards:[85,6.5],fire:[90,6],glacier:[110,5],yee:[90,7],burrito:[125,4.5],skip:[90,6],keys:[95,6.5],army:[105,5.5],surprise:[85,7.5],blank:[150,6]};
+function build(){P=[0,1].map(i=>{const r=ROSTER[pick[i]],f=mk(pick[i],r[0],i?900:380,i?-1:1,r[1],r[2]),q=STATS[pick[i]]||[100,6];f.punch=r[3];f.maxHp=q[0];f.spd=q[1];f.hp=f.maxHp;return f})}build();
 let blades=[],domainT=0,domainBy=null,domainKind='swords',projs=[];
 let mode=null,phase='menu',round=1,timer=60,frame=0,tick=0,freeze=0,banner=null,bannerT=0,shake=0,sparks=[],crumbs=[],eraser=null,paused=false,winner=null,msgT=0;
 
@@ -363,7 +368,7 @@ function update(f,o,inp){
    else if(inp.kP)startMove(f,'kick');
    else if(inp.pP)startMove(f,f.punch);
    else if(inp.d){f.st='block';f.vx=0}
-   else{const dir=(inp.r?1:0)-(inp.l?1:0);f.vx=dir*(f.buff>0?8:6);f.st=dir?'walk':'idle';if(dir)f.walk+=.18;if(inp.uP){f.vy=-17;f.vx=dir*7;f.st='idle';sfx('jump');if(mode===6&&f===P[0])lesson('jump')}}
+   else{const dir=(inp.r?1:0)-(inp.l?1:0);f.vx=dir*((f.spd||6)+(f.buff>0?2:0));f.st=dir?'walk':'idle';if(dir)f.walk+=.18;if(inp.uP){f.vy=-17;f.vx=dir*((f.spd||6)+1);f.st='idle';sfx('jump');if(mode===6&&f===P[0])lesson('jump')}}
   } else if(air&&(inp.pP||inp.kP)){startMove(f,'kick')}
  }
  f.vy+=.9;f.x+=f.vx;f.y+=f.vy;
@@ -694,9 +699,9 @@ let selMode='cpu',selSlot=0,lastMode=null;
 function screen(n){if(n!=='msg'&&typeof stopLobby==='function')stopLobby();menu.hidden=false;for(const k in scrs)scrs[k].hidden=k!==n;if(n!=='msg')$('onlineBox').hidden=true}
 function goHome(){mode=null;phase='menu';document.body.classList.remove('playing','two-p');refreshHome();screen('home')}
 function refreshHome(){for(const b of $('diffSeg').children)b.setAttribute('aria-pressed',b.dataset.d===diff);$('bMute').textContent=muted?'Sound: off':'Sound: on';
- const ids=Object.keys(NAMES);$('unl').textContent='Fighters: '+ids.filter(isOpen).length+' of '+ids.length+' · Stars: '+totalStars()+' of '+ids.length*3+' · v'+VERSION}
+ const ids=Object.keys(NAMES);$('bChalT').innerHTML='Fighters <u>★</u> '+totalStars()+'/'+ids.length*3;let nw=false;try{nw=localStorage.getItem('sb_newf')==='1'}catch(e){}$('bChalNew').hidden=!nw;$('unl').textContent='Fighters: '+ids.filter(isOpen).length+' of '+ids.length+' · Stars: '+totalStars()+' of '+ids.length*3+' · v'+VERSION}
 function menuEnd(){screen('msg');tourBtns.hidden=true;endBtns.hidden=false;bAgain.hidden=false}
-const VERSION=26;
+const VERSION=29;
 const SPNAME={rookie:'Rookie Rush',jo:'Jab Storm',kos:'Big Slash',cards:'Card Toss',fire:'Fireball',glacier:'Ice Shard',yee:'Flying Kick',burrito:'Burrito Bonk',skip:'Skip Card',keys:'Key Spin',army:'Swarm',surprise:'Sneak Slash',blank:'Page Rip'};
 const SPN={jo:12,burrito:4,kos:4},C3={rookie:'tour',jo:'perfect',fire:'boss',kos:'hard',cards:'perfect',glacier:'boss',yee:'hard',burrito:'fast',skip:'perfect',keys:'hard',army:'tour',surprise:'boss',blank:'hard'};
 const C3T={tour:['Champion','Win the Tournament with '],perfect:['Untouchable','Win a round without losing any health with '],boss:['Boss beater','Beat the Blank King with '],hard:['Hard hitter','Beat the computer on Hard with '],fast:['Speed run','Win a whole fight in under 45 seconds with ']};
@@ -709,7 +714,7 @@ function chalList(id){const n=NAMES[id];return[['Easy win','Beat the computer on
 const toastQ=[];let toastOn=false;
 function toast(big,small){toastQ.push([big,small]);if(!toastOn)nextToast()}
 function nextToast(){const el=$('toast'),x=toastQ.shift();if(!x){toastOn=false;el.hidden=true;return}toastOn=true;el.textContent=x[0];if(x[1]){const sm=document.createElement('small');sm.textContent=x[1];el.appendChild(sm)}el.hidden=false;beep(880,.1,'triangle',.06);setTimeout(()=>beep(1175,.14,'triangle',.06),100);setTimeout(nextToast,2600)}
-function checkUnlocks(quiet){let ch=false;for(const id of Object.keys(NAMES)){if(isOpen(id)&&!seen[id]){seen[id]=1;ch=true;if(!quiet&&!FIRST4.includes(id))toast('NEW FIGHTER!',NAMES[id]+' is unlocked')}}if(ch)try{localStorage.setItem('sb_seen3',JSON.stringify(seen))}catch(e){}}
+function checkUnlocks(quiet){let ch=false;for(const id of Object.keys(NAMES)){if(isOpen(id)&&!seen[id]){seen[id]=1;ch=true;if(!quiet&&!FIRST4.includes(id)){toast('NEW FIGHTER!',NAMES[id]+' is unlocked');try{localStorage.setItem('sb_newf','1')}catch(e){}}}}if(ch)try{localStorage.setItem('sb_seen3',JSON.stringify(seen))}catch(e){}}
 function giveStar(id,k){if(boss())return;const a=starsOf(id).slice();if(a[k])return;a[k]=1;stars[id]=a;try{localStorage.setItem('sb_stars3',JSON.stringify(stars))}catch(e){}toast('★ Challenge done!',NAMES[id]+': '+chalList(id)[k][0]);checkUnlocks()}
 let spHits=0;const meF=()=>mode===5?P[1]:P[0],tracked=()=>mode===1||mode===3||mode===4;
 function spHit(f){}
@@ -729,30 +734,69 @@ const FINFO={
  surprise:['You never see this king coming.','a sneaky dash and slash','scythe clones run across the page','Sneak Slash from far away.'],
  blank:['The mystery boss of the notebook. Nobody has seen his face.','throws a torn page','the page itself attacks','He has extra health. Take your time.']};
 const PNAME={rookie:'Punch',jo:'Punch',kos:'Sword Poke',cards:'Card Slash',fire:'Punch',glacier:'Ice Jab',yee:'Punch',burrito:'Punch',skip:'Punch',keys:'Key Poke',army:'Punch',surprise:'Scythe Poke',blank:'Punch'};
+const FSTYLE={rookie:'All-rounder',jo:'Fast hands',kos:'Long reach',cards:'Far fighter',fire:'Far fighter',glacier:'Far fighter',yee:'Jumper',burrito:'Heavy hitter',skip:'Tricky',keys:'Tricky',army:'Far fighter',surprise:'Sneaky',blank:'Boss'},STARN=['Easy','Normal','Hard'];
 const titleCase=t=>t.replace(/!+/g,'').toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());
 function fStats(id){const r=ROSTER[id],s=MOVES[r[1]],p=MOVES[r[3]],cl=v=>Math.max(12,Math.min(100,Math.round(v)));
- const dmg=s.proj?s.pd:s.dmg*(s.multi||1);return[['Health',cl((id==='blank'?150:100)/1.5),'#6fcf6f'],['Speed',cl(118-s.a0*4-p.dur),'#7aa7ff'],['Power',cl(dmg*3.2+(MOVES[r[2]].domain?20:(MOVES[r[2]].dmg||12)*(MOVES[r[2]].multi||1))*1.6),'#e85d5d'],['Reach',cl(s.proj?100:s.range/2.4+(s.dash||0)*1.2),'#f2c94c']]}
+ const dmg=s.proj?s.pd:s.dmg*(s.multi||1);const q=STATS[id]||[100,6];return[['Health',cl(q[0]/1.5),'#6fcf6f'],['Speed',cl(q[1]/7.5*100),'#7aa7ff'],['Power',cl(dmg*3.2+(MOVES[r[2]].domain?20:(MOVES[r[2]].dmg||12)*(MOVES[r[2]].multi||1))*1.6),'#e85d5d'],['Reach',cl(s.proj?100:s.range/2.4+(s.dash||0)*1.2),'#f2c94c']]}
 let chalF=null,chalSeq=0;
 function chalDraw(){const cv=$('cBig');if(!cv||!chalF)return;const f=chalF,r=ROSTER[f.id];f.t++;
  if(f.st==='idle'&&f.t>60){const n=[r[3],'kick',r[1]][chalSeq++%3];f.mv=MOVES[n];f.mvName=n;f.st='atk';f.t=0;f.hits=0}else if(f.st==='atk'&&f.t>=f.mv.dur){f.st='idle';f.mv=null;f.t=0}
- const W2=cv.width,H2=cv.height,old=c;c=cv.getContext('2d');c.clearRect(0,0,W2,H2);c.save();c.translate(W2*.42,H2*.96);const k=H2/430;c.scale(k,k);c.translate(0,-GROUND);if(f.lock)c.globalAlpha=.25;try{DRAWF(f.id)(f)}catch(e){}c.restore();c=old}
-function showChal(id){const ids=Object.keys(NAMES);if(!id||!NAMES[id])id=showChal.cur||'rookie';showChal.cur=id;$('chalTitle').textContent='Fighters  ★ '+totalStars()+' of '+ids.length*3;
- const g=$('cgrid');g.innerHTML='';for(const k of ids){const open=isOpen(k),b=document.createElement('button');b.className='fc'+(open?'':' locked');b.dataset.k=k;b.setAttribute('aria-pressed',k===id);const cnv=document.createElement('canvas');cnv.width=160;cnv.height=100;b.appendChild(cnv);
-  const sp=document.createElement('span');sp.className=open?'stars':'req';if(open)sp.innerHTML=starHtml(k);else sp.textContent=reqText(k);b.appendChild(sp);g.appendChild(b);portrait(cnv,k)}
- const open=isOpen(id),r=ROSTER[id],I=FINFO[id],st=starsOf(id),grp=id==='blank'?'Boss':TRICKS.includes(id)?'Trickster':'Starter';
+ const W2=cv.width,H2=cv.height,old=c;c=cv.getContext('2d');c.clearRect(0,0,W2,H2);c.save();c.translate(W2*.42,H2*.97);const k=H2/400;c.scale(k,k);c.translate(0,-GROUND);if(f.lock)c.globalAlpha=.25;try{DRAWF(f.id)(f)}catch(e){}c.restore();c=old}
+function mini(x,y,s,hd){c.save();c.translate(x,y);c.scale(s,s);SF({face:'smile',head:hd,arms:[[60,-170],[-55,-170]]});c.restore()}
+const NEWD={
+skip(){SF({arms:[[100,-210],[-92,-210]]});for(const x of[100,-92]){c.save();c.translate(x,-215);c.rotate(x>0?.12:-.12);c.lineWidth=4;box(-30,-44,60,88,'#fff');c.strokeStyle='#e05656';c.lineWidth=6;c.beginPath();c.arc(0,0,18,0,7);c.stroke();ln(-13,13,13,-13);c.restore()}},
+keys(){const key=(x,s,col)=>{c.save();c.translate(x,0);c.scale(s,s);c.strokeStyle='#222';c.lineWidth=5;c.fillStyle=col;c.beginPath();c.roundRect(-14,-232,28,232,6);c.fill();c.stroke();box(14,-70,30,18,col);box(14,-36,22,18,col);circ(0,-275,48,col);c.lineWidth=4;ln(-12,-288,-12,-278);ln(12,-288,12,-278);c.beginPath();c.arc(0,-266,14,.3,2.8);c.stroke();c.restore()};key(-70,1,'#f4c542');key(80,.86,'#cfd6de')},
+army(){c.lineWidth=5;circ(80,-150,120,'#efe6cf');for(const [x,y] of[[40,-170],[100,-180],[70,-90],[130,-110],[30,-100],[150,-200]])mini(x,y+60,.24);
+ for(let r=0;r<3;r++)for(let i=0;i<5;i++)mini(-230+i*36+r*12,-r*44,.2);c.fillStyle='#222';c.font='26px '+FONT;c.fillText('x100',-220,-190)},
+surprise(){for(const [dx,a] of[[-120,.18],[120,.18]]){c.save();c.globalAlpha=a;c.translate(dx,0);SF({face:'sneaky'});c.restore()}
+ SF({face:'sneaky',arms:[[70,-200],[-70,-160]]});c.lineWidth=7;ln(70,-40,70,-360);c.lineWidth=4;c.fillStyle='#d9dde3';c.beginPath();c.moveTo(70,-360);c.quadraticCurveTo(190,-350,170,-240);c.quadraticCurveTo(160,-320,70,-325);c.closePath();c.fill();c.stroke()},
+cape(){c.lineWidth=4;c.fillStyle='#e05656';c.strokeStyle='#222';c.beginPath();c.moveTo(-6,-228);c.quadraticCurveTo(-120,-140,-110,-30);c.quadraticCurveTo(-50,-60,8,-60);c.closePath();c.fill();c.stroke();
+ SF({arms:[[50,-160],[-40,-150]],face:'grin'});c.strokeStyle='#e05656';c.lineWidth=5;ln(24,-282,200,-300);ln(0,-282,200,-288);c.strokeStyle='#222';c.fillStyle='#ffd23f';c.lineWidth=3;c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?7:16;c.lineTo(2+Math.cos(a)*r,-195+Math.sin(a)*r)}c.closePath();c.fill();c.stroke()},
+splash(){c.fillStyle='#bfe0f7';c.fillRect(-260,-90,520,90);c.strokeStyle='#3b7ddd';c.lineWidth=4;for(let i=0;i<3;i++){c.beginPath();for(let x=-250;x<=250;x+=10)c.lineTo(x,-90+i*28+Math.sin(x*.05+i)*6);c.stroke()}
+ c.strokeStyle='#222';c.lineWidth=5;ln(80,-112,-100,-104);ln(-100,-104,-170,-140);ln(-100,-104,-175,-80);ln(60,-112,170,-180);ln(60,-112,10,-60);circ(118,-122,34,'#fbf8ee');c.fillStyle='#3b7ddd';c.beginPath();c.arc(118,-122,36,Math.PI*1.05,Math.PI*1.95);c.closePath();c.fill();c.stroke();
+ c.lineWidth=4;ln(124,-118,124,-112);c.beginPath();c.arc(132,-104,8,.2,2.6);c.stroke();c.fillStyle='#9aa3ad';c.beginPath();c.moveTo(-230,-92);c.lineTo(-200,-170);c.lineTo(-170,-92);c.closePath();c.fill();c.stroke();
+ c.fillStyle='#fff';c.font='22px '+FONT;for(const [x,y] of[[200,-210],[230,-150],[-60,-150]]){c.beginPath();c.arc(x,y,9,0,7);c.fill();c.stroke()}},
+four(){SF({arms:[[95,-230],[-90,-230]]});flame(100,-236,1.2);c.fillStyle='#5aa9e6';c.lineWidth=4;c.beginPath();c.moveTo(-92,-290);c.quadraticCurveTo(-60,-240,-92,-226);c.quadraticCurveTo(-124,-240,-92,-290);c.fill();c.stroke();
+ c.lineWidth=4;c.strokeStyle='#7aa7a0';for(let i=0;i<3;i++){c.beginPath();c.arc(-60,-380+i*16,26-i*6,Math.PI,Math.PI*2.4);c.stroke()}c.strokeStyle='#222';c.fillStyle='#a08c74';c.beginPath();c.moveTo(60,-350);c.lineTo(110,-370);c.lineTo(140,-340);c.lineTo(120,-310);c.lineTo(70,-315);c.closePath();c.fill();c.stroke()},
+cave(){c.lineWidth=5;for(let i=0;i<6;i++)ln(-24+i*11,-306,-30+i*12,-330);SF({face:'grin',arms:[[95,-200],[-70,-170]]});c.save();c.translate(95,-200);c.rotate(.25);c.fillStyle='#a8743f';c.beginPath();c.moveTo(-8,20);c.lineTo(-22,-170);c.lineTo(22,-170);c.lineTo(8,20);c.closePath();c.fill();c.stroke();for(let i=0;i<6;i++){const y=-60-i*20,s=i%2?1:-1;ln(s*16,y,s*34,y-8)}c.restore();
+ circ(-80,-165,58,'#d9b47a');circ(-80,-165,30,'#c49250');for(let i=0;i<8;i++){const a=i*Math.PI/4;c.fillStyle='#222';c.beginPath();c.arc(-80+Math.cos(a)*44,-165+Math.sin(a)*44,4,0,7);c.fill()}},
+mystery(){SF({face:'none',head:'#e9defa',arms:[[70,-170],[-60,-170]]});c.fillStyle='#5b3fa0';c.font='bold 62px '+FONT;c.textAlign='center';c.fillText('?',4,-253);c.font='bold 48px '+FONT;c.fillStyle='#222';c.fillText('?',120,-330);c.fillText('?',-110,-300);c.textAlign='left'},
+gun(){SF({face:'none',arms:[[105,-215],[80,-205]]});c.fillStyle='#222';c.beginPath();c.roundRect(-20,-292,56,16,4);c.fill();c.lineWidth=4;c.beginPath();c.moveTo(-2,-262);c.lineTo(22,-262);c.stroke();
+ c.fillStyle='#4a5568';c.beginPath();c.roundRect(96,-238,86,26,6);c.fill();c.stroke();c.beginPath();c.roundRect(104,-216,20,36,4);c.fill();c.stroke();c.fillStyle='#3b4fd8';for(const [x,y,r] of[[205,-226,10],[232,-236,7],[255,-220,12],[280,-232,6]]){c.beginPath();c.arc(x,y,r,0,7);c.fill()}},
+zoo(){SF({arms:[[90,-180],[-70,-160]]});c.fillStyle='#5d8a4f';c.lineWidth=4;c.beginPath();c.arc(4,-282,38,Math.PI,0);c.closePath();c.fill();c.stroke();ln(30,-284,70,-280);c.fillStyle='#ffd23f';c.beginPath();c.roundRect(-16,-212,30,30,4);c.fill();c.stroke();
+ c.save();c.translate(170,0);c.lineWidth=4;for(const lx of[-30,30])ln(lx,-60,lx,0);for(const [x,y] of[[-40,-90],[0,-100],[40,-90],[-20,-70],[20,-70],[0,-80]])circ(x,y,28,'#fff');ln(-20,-110,-30,-200);for(const [x,y] of[[-30,-190],[-36,-210]])circ(x,y,20,'#fff');circ(-44,-230,22,'#fbf8ee');ln(-56,-250,-60,-268);ln(-36,-252,-34,-270);c.fillStyle='#222';c.beginPath();c.arc(-52,-232,3,0,7);c.arc(-38,-232,3,0,7);c.fill();c.restore()},
+monkey(){c.lineWidth=4;for(const [x,y,r] of[[-110,-30,40],[-50,-50,55],[30,-48,60],[100,-30,45],[0,-10,60]])circ(x,y,r,'#fff');
+ c.save();c.translate(0,-50);c.strokeStyle='#222';c.lineWidth=5;ln(0,-120,-60,-90);ln(-60,-90,40,-80);ln(0,-120,60,-90);ln(60,-90,-40,-78);ln(2,-235,0,-120);circ(4,-275,36,'#f5deb3');c.lineWidth=4;ln(-4,-285,-4,-277);ln(20,-285,20,-277);c.beginPath();c.arc(8,-268,12,.3,2.8);c.stroke();
+ c.strokeStyle='#e8b730';c.lineWidth=6;c.beginPath();c.arc(4,-280,38,Math.PI*1.1,Math.PI*1.9);c.stroke();c.strokeStyle='#222';c.lineWidth=5;ln(2,-211,60,-190);ln(60,-190,90,-230);ln(2,-211,-50,-180);ln(-50,-180,-20,-150);
+ c.beginPath();c.moveTo(-10,-130);c.quadraticCurveTo(-100,-150,-80,-210);c.stroke();c.lineWidth=9;ln(90,-30,90,-420);c.strokeStyle='#e8b730';c.lineWidth=11;ln(90,-30,90,-60);ln(90,-390,90,-420);c.restore()}};
+
+const SOON={cape:['Captain Cape',2,'A hero with a big cape who flies over the page.','Super Eyes','shoots laser eyes at the enemy'],splash:['Splash USA',2,'The fastest swimmer in the notebook.','Shark Kick','swims with the sharks around'],four:['Mr. Four Elements',2,'Master of fire, water, earth and wind.','ComBine','combines all powers into a void'],cave:['Cavebat',2,'A caveman who never lets go of his bat.','Transformed?','his bat changes into a sword'],
+ mystery:['Mystery Man',3,'Nobody knows who he is. Maybe not even him.','???Mystery','shifts into anything he wants'],gun:['Gun Master',3,'A sharp shooter with an ink blaster.','HEADSHOT!','his ink shot hits and multiplies'],zoo:['Zoo Caretaker',3,'Friend of every animal in the zoo.','STAMPEDE!','whistles and a whole zoo comes running'],monkey:['Monkey King',3,'A playful king with a magic stick.','enLARGE','his stick grows bigger and bigger']};
+const GRP=[['Starters',STARTERS,'Starter'],['Tricksters',TRICKS,'Trickster'],['Champions',['cape','splash','four','cave'],'Champion'],['Secrets',['mystery','gun','zoo','monkey'],'Secret'],['Final boss',['blank'],'Boss']];
+function drawSoon(cnv,key){const W2=cnv.width,H2=cnv.height,old=c;c=cnv.getContext('2d');c.clearRect(0,0,W2,H2);c.save();c.translate(W2/2,H2*.97);const k=H2/400;c.scale(k,k);try{NEWD[key]()}catch(e){}c.restore();c=old}
+function showChal(id){const ids=Object.keys(NAMES);if(!id||!(NAMES[id]||SOON[id]))id=showChal.cur||'rookie';showChal.cur=id;$('chalTitle').textContent='Fighters  ★ '+totalStars()+' of '+ids.length*3;
+ const gi=Math.max(0,GRP.findIndex(x=>x[1].includes(id))),T=$('gtabs');T.innerHTML='';GRP.forEach((x,i)=>{const b=document.createElement('button');b.dataset.g=i;b.setAttribute('aria-pressed',i===gi);b.textContent=x[0]+' ';const sm=document.createElement('small');sm.textContent=x[1].length;b.appendChild(sm);T.appendChild(b)});
+ const g=$('cgrid');g.innerHTML='';for(const k of GRP[gi][1]){const soon=!!SOON[k],open=!soon&&isOpen(k),b=document.createElement('button');b.className='fc'+(soon?' soon':open?'':' locked');b.dataset.k=k;b.setAttribute('aria-pressed',k===id);const cnv=document.createElement('canvas');cnv.width=160;cnv.height=100;b.appendChild(cnv);
+  const sp=document.createElement('span');sp.className=open?'stars':'req';if(open)sp.innerHTML=starHtml(k);else sp.textContent=soon?'Coming soon':reqText(k);b.appendChild(sp);g.appendChild(b);if(soon)drawSoon(cnv,k);else portrait(cnv,k)}
+ if(SOON[id]){const S=SOON[id],e2=t=>String(t).replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[x]);chalF=null;
+  $('cName').innerHTML=e2(S[0])+' <small class="ftag">'+GRP[S[1]][2]+'</small> <small class="ftag fsoon">Coming soon</small>';
+  $('cList').innerHTML='<div class="ftwo"><div class="fpic"><div class="fframe fshadow"><canvas id="cBig" width="300" height="250"></canvas></div></div><div class="finfo"><p>'+e2(S[2])+'</p><div class="fmoves"><div class="fmv"><b>Power</b> '+e2(S[3])+' <em>'+e2(S[4])+'</em></div><div class="fmv"><b>Group</b> '+GRP[S[1]][0]+'</div></div><p class="funl"><b>Not in the game yet.</b> This fighter is coming in a future update!</p><p class="ftip">The Champions and the Secrets will join later.</p></div></div>';
+  drawSoon($('cBig'),id);$('cUnlock').textContent='';screen('chal');return}
+ const open=isOpen(id),r=ROSTER[id],I=FINFO[id],st=starsOf(id),grp=id==='blank'?'Boss':TRICKS.includes(id)?'Trickster':'Starter',secret=!open&&id==='blank';
  const esc=t=>String(t).replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[x]);
- $('cName').innerHTML=esc(open?NAMES[id]:'Locked fighter')+' <small class="ftag">'+grp+'</small>'+(open?' <span class="stars fst">'+starHtml(id)+'</span>':'');
- chalF=mk(id,r[0],0,1,r[1],r[2]);chalF.maxHp=100;chalF.lock=!open;chalSeq=2;
+ $('cName').innerHTML=esc(secret?'???':NAMES[id])+' <small class="ftag">'+grp+'</small>'+(secret?'':' <small class="ftag fsty">'+FSTYLE[id]+'</small>')+(open?' <span class="stars fst">'+starHtml(id)+'</span>':' <small class="ftag flk">Locked</small>');
+ chalF=mk(id,r[0],0,1,r[1],r[2]);chalF.maxHp=100;chalF.lock=false;chalSeq=2;
  const bar=x=>'<div class="fbar"><span>'+x[0]+'</span><i><u style="width:'+x[1]+'%;background:'+x[2]+'"></u></i></div>',mv=(k2,n,d)=>'<div class="fmv"><b>'+k2+'</b> '+esc(n)+' <em>'+esc(d)+'</em></div>';
- $('cList').innerHTML='<div class="ftwo"><div class="fpic"><div class="fframe"><canvas id="cBig" width="300" height="290"></canvas></div>'+(open?'<button id="bFightAs">Fight now!</button>':'<p class="flock">To unlock: '+esc(reqText(id))+'</p>')+'</div><div class="finfo">'+
-  (open?'<p>'+esc(I[0])+'</p><div class="fbars">'+fStats(id).map(bar).join('')+'</div><div class="fmoves">'+mv('Punch',PNAME[id],'quick')+mv('Kick','Kick','pushes back')+mv('Special',SPNAME[id],I[1])+mv('SUPER',titleCase(MOVES[r[2]].name),I[2])+'</div><div class="fline">Stars: '+['Easy','Normal','Hard'].map((n,i)=>n+(st[i]?' ✓':' –')).join(' · ')+' &nbsp;·&nbsp; '+(rec.f[id]||0)+((rec.f[id]||0)===1?' win':' wins')+'</div><div class="fline ftip">Tip: '+esc(I[3])+'</div>'
-   :'<p>This fighter is still locked. '+esc(reqText(id))+' to open them.</p><p class="ftip">Earn stars by beating the computer on Easy, Normal and Hard.</p>')+'</div></div>';
+ const nxS=st.indexOf(0)<0?-1:st.findIndex(x=>!x),need=UNLOCK[id]?UNLOCK[id][1]:0,have=totalStars();
+ $('cList').innerHTML='<div class="ftwo"><div class="fpic"><div class="fframe'+(open?'':' fshadow')+'"><canvas id="cBig" width="300" height="250"></canvas></div>'+(open?'<button id="bFightAs">'+(nxS<0?'Fight now!':'Fight for the '+STARN[nxS]+' star ★')+'</button>':'<button id="bEarn">Earn stars now</button>')+'</div><div class="finfo">'+
+  (open?'<p>'+esc(I[0])+'</p><div class="fbars">'+fStats(id).map(bar).join('')+'</div><div class="fmoves">'+mv('Punch',PNAME[id],'quick')+mv('Kick','Kick','pushes back')+mv('Special',SPNAME[id],I[1])+mv('SUPER',titleCase(MOVES[r[2]].name),I[2])+'</div><div class="fline">Stars: '+STARN.map((n,i)=>n+(st[i]?' ✓':' –')).join(' · ')+' &nbsp;·&nbsp; '+(rec.f[id]||0)+((rec.f[id]||0)===1?' win':' wins')+'</div><div class="fline ftip">Tip: '+esc(I[3])+'</div>'
+   :'<p>'+esc(I[0])+'</p>'+(secret?'':'<div class="fmoves">'+mv('Special',SPNAME[id],I[1])+mv('SUPER',titleCase(MOVES[r[2]].name),I[2])+'</div>')+'<p class="funl"><b>Unlock: '+(id==='blank'?'win the Tournament.':'earn '+need+' stars.')+'</b>'+(id==='blank'?'':' You have '+have+', only '+Math.max(0,need-have)+' more!')+'</p><p class="ftip">'+(id==='blank'?'Beat 4 fighters in Tournament mode, then beat him.':'Stars come from beating the computer on Easy, Normal and Hard.')+'</p>')+'</div></div>';
  const nx=Object.keys(UNLOCK).find(k=>!isOpen(k)),U=$('cUnlock');
  if(nx){const need=UNLOCK[nx][1],have=Math.min(need,totalStars());U.innerHTML='<span class="fnext"><span>Next fighter: <b>'+esc(NAMES[nx])+'</b></span><i><u style="width:'+Math.round(have/need*100)+'%"></u></i><span>'+have+' of '+need+' stars · '+(need-have)+' more!</span></span>'}
  else U.textContent=isOpen('blank')?'Every fighter is unlocked!':'Last one: win the Tournament to unlock the Blank King.';
  chalDraw();screen('chal')}
-$('cList').addEventListener('click',e=>{if(!e.target.closest('#bFightAs'))return;const id=showChal.cur;if(!isOpen(id))return;const pool=Object.keys(NAMES).filter(k=>k!==id&&k!=='blank');pick[0]=id;pick[1]=pool[Math.floor(Math.random()*pool.length)];startMode('cpu')});
-$('cgrid').addEventListener('click',e=>{const b=e.target.closest('.fc');if(b)showChal(b.dataset.k)});$('bChal').addEventListener('click',()=>showChal());$('bChalBack').addEventListener('click',goHome);$('bCodeOk').addEventListener('click',()=>{const el=$('codeIn'),v=String(el.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');el.value='';if(!v)return;if(codeH(v)!==2895968431){toast('Wrong code');return}bossOn=!bossOn;try{localStorage.setItem('sb_boss',bossOn?'1':'0')}catch(_){}toast(bossOn?'CREATOR MODE ON':'CREATOR MODE OFF',bossOn?'All fighters and all stars are open on this phone':'Back to your own stars');showChal()});
+$('cList').addEventListener('click',e=>{if(e.target.closest('#bEarn')){openSel('cpu');return}if(!e.target.closest('#bFightAs'))return;const id=showChal.cur;if(!isOpen(id))return;const k=starsOf(id).findIndex(x=>!x);if(k>=0){diff=['easy','normal','hard'][k];try{localStorage.setItem('sb_diff',diff)}catch(_){}}const pool=Object.keys(NAMES).filter(k2=>k2!==id&&k2!=='blank');pick[0]=id;pick[1]=pool[Math.floor(Math.random()*pool.length)];startMode('cpu')});
+$('cgrid').addEventListener('click',e=>{const b=e.target.closest('.fc');if(b)showChal(b.dataset.k)});$('gtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)showChal(GRP[+b.dataset.g][1][0])});$('bChal').addEventListener('click',()=>{try{localStorage.removeItem('sb_newf')}catch(e){}showChal()});$('bLearn').addEventListener('click',()=>openSel('learn'));$('bChalBack').addEventListener('click',goHome);$('bCodeOk').addEventListener('click',()=>{const el=$('codeIn'),v=String(el.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');el.value='';if(!v)return;if(codeH(v)!==2895968431){toast('Wrong code');return}bossOn=!bossOn;try{localStorage.setItem('sb_boss',bossOn?'1':'0')}catch(_){}toast(bossOn?'CREATOR MODE ON':'CREATOR MODE OFF',bossOn?'All fighters and all stars are open on this phone':'Back to your own stars');showChal()});
 let rec={w:0,l:0,streak:0,best:0,tw:0,fast:0,perfect:0,f:{},last:[]};try{Object.assign(rec,JSON.parse(localStorage.getItem('sb_rec')||'{}'))}catch(e){}
 let matchStart=0;
 function saveRec(){try{localStorage.setItem('sb_rec',JSON.stringify(rec))}catch(e){}}
@@ -939,7 +983,7 @@ function sendSnap(){const ix=o=>o===P[0]?0:o===P[1]?1:-1;
  fsend({t:'s',q:++snapQ,mi:net.mi,e:net.ets||0,P:P.map(snapF),phase,round,timer,msgT,freeze,shake,arena,domainT,domainKind,dby:ix(domainBy),win:ix(winner),
   blades:blades.slice(-30),projs:projs.map(q=>({x:q.x,y:q.y,vx:q.vx,kind:q.kind,t:q.t})),sparks:sparks.slice(-16),crumbs:crumbs.slice(-24),eraser,banner:banner?{text:banner.text,who:ix(banner.who)}:null,bannerT,snd:JSON.stringify(sndLog.map(x=>[x[0],x[2]]))})}
 let lastHpMe=null;
-function applySnap(m){if(!P.length||m.mi!==net.mi||!(m.q>net.lastQ))return;net.lastQ=m.q;net.fresh=1;if(m.e){const rt=performance.now()-m.e;if(rt>=0&&rt<5000)net.ping=net.ping?net.ping*.9+rt*.1:rt}const jump=m.phase!==phase||m.round!==round;m.P.forEach((d,i)=>{const f=P[i],ox=f.x,oy=f.y;Object.assign(f,d);f.mv=d.mvName?MOVES[d.mvName]:null;f.tx=d.x;f.ty=d.y;if(i===1&&!jump&&(d.st==='idle'||d.st==='walk')&&d.y>=GROUND&&m.phase==='fight'&&!m.freeze){const n=Math.min(18,Math.round((net.ping||0)/16.7)),dq=net.dq||[];let sm=0;for(let k=Math.max(0,dq.length-n);k<dq.length;k++)sm+=dq[k];let px=Math.max(170,Math.min(W-110,d.x+sm*(d.buff>0?8:6)));const o=m.P[0];if(Math.abs(o.y-d.y)<100){if(d.x<=o.x)px=Math.min(px,Math.max(d.x,o.x-130));else px=Math.max(px,Math.min(d.x,o.x+130))}f.tx=px;if(sm&&f.st==='idle')f.st='walk'}if(!jump&&Math.abs(d.x-ox)<160&&Math.abs(d.y-oy)<160){f.x=ox;f.y=oy}});
+function applySnap(m){if(!P.length||m.mi!==net.mi||!(m.q>net.lastQ))return;net.lastQ=m.q;net.fresh=1;if(m.e){const rt=performance.now()-m.e;if(rt>=0&&rt<5000)net.ping=net.ping?net.ping*.9+rt*.1:rt}const jump=m.phase!==phase||m.round!==round;m.P.forEach((d,i)=>{const f=P[i],ox=f.x,oy=f.y;Object.assign(f,d);f.mv=d.mvName?MOVES[d.mvName]:null;f.tx=d.x;f.ty=d.y;if(i===1&&!jump&&(d.st==='idle'||d.st==='walk')&&d.y>=GROUND&&m.phase==='fight'&&!m.freeze){const n=Math.min(18,Math.round((net.ping||0)/16.7)),dq=net.dq||[];let sm=0;for(let k=Math.max(0,dq.length-n);k<dq.length;k++)sm+=dq[k];let px=Math.max(170,Math.min(W-110,d.x+sm*((f.spd||6)+(d.buff>0?2:0))));const o=m.P[0];if(Math.abs(o.y-d.y)<100){if(d.x<=o.x)px=Math.min(px,Math.max(d.x,o.x-130));else px=Math.max(px,Math.min(d.x,o.x+130))}f.tx=px;if(sm&&f.st==='idle')f.st='walk'}if(!jump&&Math.abs(d.x-ox)<160&&Math.abs(d.y-oy)<160){f.x=ox;f.y=oy}});
  const prevPhase=phase;phase=m.phase;round=m.round;timer=m.timer;msgT=m.msgT;freeze=m.freeze;shake=m.shake;arena=m.arena;domainT=m.domainT;domainKind=m.domainKind;domainBy=m.dby>=0?P[m.dby]:null;winner=m.win>=0?P[m.win]:null;
  blades=m.blades;projs=m.projs;sparks=m.sparks;crumbs=m.crumbs;eraser=m.eraser;banner=m.banner?{text:m.banner.text,who:P[m.banner.who]||P[0]}:null;bannerT=m.bannerT;
  let sl=[];try{sl=JSON.parse(m.snd||'[]')}catch(e){}for(const x of sl){if(x[0]<=net.lastSnd)continue;net.lastSnd=x[0];const b=x[1];if(b[0]==='s')playSfx(b[1],b[2]);else beep(...b)}

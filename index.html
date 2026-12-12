@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Stick Battle"><meta name="theme-color" content="#1d1d1d">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Stick Battle"><meta name="theme-color" content="#1d1d1d">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Stick Battle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@ h1{font:400 clamp(30px,5vw,48px)/1.05 "Permanent Marker",cursive;margin:0 0 4px;
 .stage{position:relative;width:min(100%,calc((100dvh - 110px)*16/9));margin:0 auto;aspect-ratio:16/9;border-radius:6px;overflow:hidden;box-shadow:0 2px 0 #0002,0 10px 30px #0003;background:#fbf8ee}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage{container-type:size}
-.menu{position:absolute;inset:0;z-index:5;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fbf8eee6;color:#1d1d1d;text-align:center;padding:16px}
+.menu{position:absolute;inset:0;z-index:5;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;background:#fbf8ee;color:#1d1d1d;text-align:center;padding:16px}
 .menu[hidden]{display:none}
 .scr{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,2cqh,14px);width:100%;max-width:1100px}.scr[hidden]{display:none}
 .stars{font-size:clamp(11px,3.2cqh,17px);line-height:1;letter-spacing:1px;color:#d8d3c4}.stars b{color:#f0b400;font-weight:400;-webkit-text-stroke:.6px #1d1d1d}
@@ -68,7 +68,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .seg{display:inline-flex;gap:4px}.seg button[aria-pressed=true]{background:#ffd23f}
 .unl{margin:0;font-size:clamp(12px,3cqh,16px);opacity:.7}
 .menu h2.st{font:400 clamp(18px,7cqh,44px)/1 "Permanent Marker",cursive;margin:0}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1cqw,10px);width:min(100%,205cqh)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1cqw,10px);width:min(100%,205cqh)}#grid{grid-template-columns:repeat(9,minmax(0,1fr));width:min(100%,200cqh)}
 .fc{position:relative;padding:2px 2px 4px;border-radius:10px;min-height:0;display:flex;flex-direction:column;align-items:center;gap:0;box-shadow:2px 2px 0 #1d1d1d}
 .fc canvas{position:static;width:100%;height:auto;aspect-ratio:16/11}.fc span{font-size:clamp(11px,2.8cqh,16px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fc.p0{background:#cfe3ff;outline:4px solid #3b7ddd}.fc.p1{background:#ffd6d6;outline:4px solid #e05656}.fc.p0.p1{background:linear-gradient(90deg,#cfe3ff 50%,#ffd6d6 50%)}
@@ -76,7 +76,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fc.locked canvas{filter:brightness(0) opacity(.25)}
 .vsrow{display:flex;align-items:center;gap:12px}.slot{font:400 clamp(14px,4cqh,22px) "Permanent Marker",cursive;min-height:clamp(34px,9cqh,48px)}.slot[aria-pressed=true]{outline:3px dashed #1d1d1d;outline-offset:3px}#slot0{color:#3b7ddd}#slot1{color:#e05656}
 .vs{font:400 clamp(16px,5cqh,28px) "Permanent Marker",cursive}
-@media(max-width:560px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,#grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.iostip{margin:0;font-size:clamp(12px,3.2cqh,16px);background:#fff3c4;border:2px solid #1d1d1d;border-radius:10px;padding:2px 10px}.iostip[hidden]{display:none}
 .menu h2{font:400 clamp(24px,10cqh,64px)/1 "Permanent Marker",cursive;margin:0;transform:rotate(-2deg)}
 .menu p{margin:0;font-size:clamp(16px,2.2vw,22px)}
 .pick{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}.pick span{font:400 18px "Permanent Marker",cursive;width:90px}.pick{max-width:860px}.pick button{font-size:16px;min-height:44px;padding:3px 11px;box-shadow:2px 2px 0 #1d1d1d}.pick button[aria-pressed=true]{background:#ffd23f}
@@ -103,12 +104,14 @@ kbd{font:inherit;border:2px solid currentColor;border-radius:5px;padding:0 5px;f
 .khint{font-size:clamp(13px,1.6vw,16px);margin:8px 0}
 .pad{position:absolute;top:8px;right:12px;font-size:15px;color:#1d1d1d;opacity:.7}
 @media(max-width:760px){.ctrls{grid-template-columns:minmax(0,1fr)}}
-.touch{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;touch-action:none}
+.touch{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;touch-action:none}body:not(.playing) .touch,body:not(.playing) .touch2{display:none!important}
 body.is-touch .touch{display:block}
 .touch2{position:absolute;inset:0;z-index:2;pointer-events:none;display:none;touch-action:none}
 body.is-touch.two-p .touch{display:none}body.is-touch.two-p .touch2{display:block}
 .joy.j2{left:auto;width:16%;bottom:4%}
 .tb.t2{width:8.5%;aspect-ratio:1;opacity:.85;font-size:clamp(9px,1.3vw,15px)}
+.tb.tsup{display:none;background:#ffd23f;opacity:1;animation:supPop .25s ease-out,supGlow 1s ease-in-out .25s infinite alternate}body.sup0 .touch .tsup,body.sup0 .touch2 .tsup.s0,body.sup1 .touch2 .tsup.s1{display:flex}body.showing .tb.tsup{display:none!important}
+@keyframes supPop{from{transform:scale(.3)}to{transform:scale(1)}}@keyframes supGlow{from{box-shadow:2px 2px 0 #1d1d1d,0 0 0 0 #ffd23f}to{box-shadow:2px 2px 0 #1d1d1d,0 0 0 8px #ffd23f99}}
 .pl{position:absolute;bottom:44%;font:400 clamp(12px,1.8vw,20px) "Permanent Marker",cursive;color:#1d1d1d;background:#fff;border:2px solid #1d1d1d;border-radius:8px;padding:0 8px}.p1l{left:2%}.p2l{right:2%}body.is-touch .kbtn{display:none}
 .joy{position:absolute;left:3%;bottom:5%;width:21%;aspect-ratio:1;border-radius:50%;border:3px solid #1d1d1d;background:#ffffffb0;pointer-events:auto;touch-action:none}
 .knob{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;border-radius:50%;background:#1d1d1d;opacity:.8;transform:translate(-50%,-50%)}
@@ -133,6 +136,7 @@ body.is-touch .stage{touch-action:none}
 <button class="tb tatk" data-b="p" style="right:3%;bottom:6%;width:15%;aspect-ratio:1">Attack</button>
 <button class="tb tgrd" data-b="g" style="right:19.5%;bottom:6%;width:13%;aspect-ratio:1">Guard</button>
 <button class="tb" data-b="s" style="right:6%;bottom:40%;width:11%;aspect-ratio:1">Special</button>
+<button class="tb tsup" data-b="x" style="right:18.5%;bottom:38%;width:12.5%;aspect-ratio:1">SUPER!</button>
 <button class="tb tz" data-b="pg" aria-label="Grab" style="right:16.3%;bottom:9%;width:5%;height:18%"></button>
 <button class="tb tz" data-b="x" aria-label="Super" style="left:8.5%;top:5%;width:36.5%;height:12.5%"></button>
 <button class="tb tz" data-b="x" aria-label="Super" style="right:8.5%;top:5%;width:36.5%;height:12.5%"></button>
@@ -145,12 +149,14 @@ body.is-touch .stage{touch-action:none}
 <button class="tb t2 tatk" data-p="0" data-b="p" style="left:19%;bottom:4%">Attack</button>
 <button class="tb t2 tgrd" data-p="0" data-b="g" style="left:28.5%;bottom:4%">Guard</button>
 <button class="tb t2" data-p="0" data-b="s" style="left:23.5%;bottom:22%">Spec</button>
+<button class="tb t2 tsup s0" data-p="0" data-b="x" style="left:33%;bottom:22%">SUPER!</button>
 <button class="tb tz" data-p="0" data-b="pg" aria-label="Grab" style="left:26.3%;bottom:6%;width:3.6%;height:11%"></button>
 <button class="tb tz" data-p="0" data-b="x" aria-label="Super" style="left:8.5%;top:5%;width:36.5%;height:12.5%"></button>
 <div class="joy j2" data-p="1" style="right:2%"><div class="knob"></div></div>
 <button class="tb t2 tatk" data-p="1" data-b="p" style="right:19%;bottom:4%">Attack</button>
 <button class="tb t2 tgrd" data-p="1" data-b="g" style="right:28.5%;bottom:4%">Guard</button>
 <button class="tb t2" data-p="1" data-b="s" style="right:23.5%;bottom:22%">Spec</button>
+<button class="tb t2 tsup s1" data-p="1" data-b="x" style="right:33%;bottom:22%">SUPER!</button>
 <button class="tb tz" data-p="1" data-b="pg" aria-label="Grab" style="right:26.3%;bottom:6%;width:3.6%;height:11%"></button>
 <button class="tb tz" data-p="1" data-b="x" aria-label="Super" style="right:8.5%;top:5%;width:36.5%;height:12.5%"></button>
 <button class="tb tpause" id="tpause2" style="right:46.5%;top:24%">II</button>
@@ -173,6 +179,7 @@ body.is-touch .stage{touch-action:none}
 <div class="opts"><span>Computer:</span><span class="seg" id="diffSeg"><button data-d="easy">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button></span>
 <button id="bLearn">How to play</button><button id="bRec">My Records</button><button id="bUpd" hidden style="background:#ffd23f">Update game</button><button id="bMute"></button><button id="mkeys">Controls</button></div>
 <p class="unl" id="unl"></p>
+<p class="iostip" id="iosTip" hidden>Full screen on iPhone: Share <b>⬆</b> → <b>Add to Home Screen</b></p>
 </div>
 <div class="scr" id="sel" hidden>
 <h2 class="st" id="selTitle">Pick your fighter</h2>
@@ -1304,7 +1311,8 @@ function step(){
  if((phase==='show')!==showCls){showCls=phase==='show';document.body.classList.toggle('showing',showCls)}
  draw();requestAnimationFrame(step)}
 
-function draw(){
+let supCls='';function supBtns(){const on=phase==='fight'&&mode!=null;const me=mode===5?P[1]:P[0];let s='';if(on){if(mode===2){if(P[0].pow>=100)s+='0';if(P[1].pow>=100)s+='1'}else if(me&&me.pow>=100)s='0'}if(s!==supCls){supCls=s;document.body.classList.toggle('sup0',s.includes('0'));document.body.classList.toggle('sup1',s.includes('1'))}}
+function draw(){supBtns();
  c.save();if(shake>0){c.translate(rnd()*shake,rnd()*shake);shake*=.85;if(shake<.5)shake=0}
  paper();
  drawDomain();
@@ -1329,11 +1337,12 @@ const $=id=>document.getElementById(id);
 const scrs={home:$('home'),sel:$('sel'),msg:$('msg'),rec:$('rec'),chal:$('chal')},tourBtns=$('tourBtns'),endBtns=$('endBtns'),bAgain=$('bAgain');
 let selMode='cpu',selSlot=0,lastMode=null;
 function screen(n){if(n!=='msg'&&typeof stopLobby==='function')stopLobby();menu.hidden=false;for(const k in scrs)scrs[k].hidden=k!==n;if(n!=='msg')$('onlineBox').hidden=true}
+{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),solo=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;if(ios&&!solo){document.getElementById('iosTip').hidden=false;document.getElementById('unl').style.display='none'}}
 function goHome(){mode=null;phase='menu';document.body.classList.remove('playing','two-p');refreshHome();screen('home')}
 function refreshHome(){for(const b of $('diffSeg').children)b.setAttribute('aria-pressed',b.dataset.d===diff);$('bMute').textContent=muted?'Sound: off':'Sound: on';
  const ids=Object.keys(NAMES);$('bChalT').innerHTML='Fighters <u>★</u> '+totalStars()+'/'+ids.length*3;let nw=false;try{nw=localStorage.getItem('sb_newf')==='1'}catch(e){}$('bChalNew').hidden=!nw;$('unl').textContent='Fighters: '+ids.filter(isOpen).length+' of '+ids.length+' · Stars: '+totalStars()+' of '+ids.length*3+' · v'+VERSION}
 function menuEnd(){screen('msg');tourBtns.hidden=true;endBtns.hidden=false;bAgain.hidden=false}
-const VERSION=35;
+const VERSION=37;
 const SPNAME={rookie:'Rookie Rush',jo:'Jab Storm',kos:'Big Slash',cards:'Card Toss',fire:'Fireball',glacier:'Ice Shard',yee:'Flying Kick',burrito:'Burrito Bonk',skip:'Skip Card',keys:'Key Spin',army:'Swarm',surprise:'Sneak Slash',blank:'Page Rip',cape:'Laser Eyes',splash:'Shark Kick',four:'Element Shot',cave:'Club Smash',blade:'Quick Draw'};
 const SPN={jo:12,burrito:4,kos:4},C3={rookie:'tour',jo:'perfect',fire:'boss',kos:'hard',cards:'perfect',glacier:'boss',yee:'hard',burrito:'fast',skip:'perfect',keys:'hard',army:'tour',surprise:'boss',blank:'hard'};
 const C3T={tour:['Champion','Win the Tournament with '],perfect:['Untouchable','Win a round without losing any health with '],boss:['Boss beater','Beat the Blank King with '],hard:['Hard hitter','Beat the computer on Hard with '],fast:['Speed run','Win a whole fight in under 45 seconds with ']};
